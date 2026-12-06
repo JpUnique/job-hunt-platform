@@ -6,3 +6,6 @@ out/
 !.env.example
 data/job-history.json
 data/applications.json
+.next/
+next-env.d.ts
+*.tsbuildinfo

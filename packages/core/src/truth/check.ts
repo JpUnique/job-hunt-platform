@@ -1,6 +1,6 @@
-import type { Profile } from "../profile/schema.js";
-import { indexBullets } from "../profile/schema.js";
-import type { TailorPlan } from "../tailor/plan.js";
+import type { Profile } from "../profile/schema";
+import { indexBullets } from "../profile/schema";
+import type { TailorPlan } from "../tailor/plan";
 
 export type Severity = "violation" | "warning";
 export interface Finding {

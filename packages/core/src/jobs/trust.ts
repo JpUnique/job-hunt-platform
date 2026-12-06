@@ -1,4 +1,4 @@
-import type { Job } from "./types.js";
+import type { Job } from "./types";
 
 export type Verdict = "ok" | "warn" | "hide";
 export interface TrustResult {

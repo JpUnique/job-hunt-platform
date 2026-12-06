@@ -1,6 +1,6 @@
-import type { Job } from "../types.js";
-import { getJson } from "../http.js";
-import { htmlToText, extractEmails } from "../text.js";
+import type { Job } from "../types";
+import { getJson } from "../http";
+import { htmlToText, extractEmails } from "../text";
 
 // https://remotive.com/remote-jobs/api — at most 4 calls a day; credit Remotive and link back; jobs are 24h delayed.
 interface RemotiveJob {

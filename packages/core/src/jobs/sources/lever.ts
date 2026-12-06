@@ -1,6 +1,6 @@
-import type { Job, WatchedCompany } from "../types.js";
-import { getJson } from "../http.js";
-import { extractEmails } from "../text.js";
+import type { Job, WatchedCompany } from "../types";
+import { getJson } from "../http";
+import { extractEmails } from "../text";
 
 // Public postings API: https://github.com/lever/postings-api
 interface LeverPosting {

@@ -1,8 +1,8 @@
 import { readFileSync, writeFileSync } from "node:fs";
-import { parseProfile } from "../profile/schema.js";
-import { documentFromProfile } from "../render/document.js";
-import { renderCvHtml } from "../render/cvHtml.js";
-import { htmlToPdf } from "../render/pdf.js";
+import { parseProfile } from "../profile/schema";
+import { documentFromProfile } from "../render/document";
+import { renderCvHtml } from "../render/cvHtml";
+import { htmlToPdf } from "../render/pdf";
 
 const [profilePath = "../../data/profile.json", out = "cv.pdf"] = process.argv.slice(2);
 const profile = parseProfile(JSON.parse(readFileSync(profilePath, "utf8")));

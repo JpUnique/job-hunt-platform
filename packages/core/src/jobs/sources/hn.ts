@@ -1,6 +1,6 @@
-import type { Job } from "../types.js";
-import { getJson } from "../http.js";
-import { htmlToText, extractEmails } from "../text.js";
+import type { Job } from "../types";
+import { getJson } from "../http";
+import { htmlToText, extractEmails } from "../text";
 
 // Hacker News "Ask HN: Who is hiring?" via the public Algolia HN API (https://hn.algolia.com/api).
 interface HnItem {

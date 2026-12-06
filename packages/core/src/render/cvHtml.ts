@@ -1,4 +1,4 @@
-import type { CvDocument } from "./document.js";
+import type { CvDocument } from "./document";
 
 const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");

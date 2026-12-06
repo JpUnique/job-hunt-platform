@@ -1,10 +1,10 @@
-import type { Job, WatchedCompany } from "./types.js";
-import { fetchGreenhouse } from "./sources/greenhouse.js";
-import { fetchLever } from "./sources/lever.js";
-import { fetchAshby } from "./sources/ashby.js";
-import { fetchCareersPage } from "./sources/careersPage.js";
-import { fetchRemotive } from "./sources/remotive.js";
-import { fetchHnWhoIsHiring } from "./sources/hn.js";
+import type { Job, WatchedCompany } from "./types";
+import { fetchGreenhouse } from "./sources/greenhouse";
+import { fetchLever } from "./sources/lever";
+import { fetchAshby } from "./sources/ashby";
+import { fetchCareersPage } from "./sources/careersPage";
+import { fetchRemotive } from "./sources/remotive";
+import { fetchHnWhoIsHiring } from "./sources/hn";
 
 export interface IngestReport {
   jobs: Job[];

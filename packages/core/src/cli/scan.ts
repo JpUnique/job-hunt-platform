@@ -4,12 +4,12 @@
  */
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
-import { parseProfile } from "../profile/schema.js";
-import { ingestAll } from "../jobs/ingest.js";
-import { rankJobs, jobKey } from "../jobs/rank.js";
-import { JobStore } from "../jobs/store.js";
-import type { WatchedCompany } from "../jobs/types.js";
-import { Tracker } from "../tracker/tracker.js";
+import { parseProfile } from "../profile/schema";
+import { ingestAll } from "../jobs/ingest";
+import { rankJobs, jobKey } from "../jobs/rank";
+import { JobStore } from "../jobs/store";
+import type { WatchedCompany } from "../jobs/types";
+import { Tracker } from "../tracker/tracker";
 
 const args = process.argv.slice(2);
 const flag = (n: string, d: string) => {

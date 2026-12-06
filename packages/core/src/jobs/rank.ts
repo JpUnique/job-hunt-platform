@@ -1,8 +1,8 @@
-import type { Profile } from "../profile/schema.js";
-import type { Job } from "./types.js";
-import { assessTrust, type History, type TrustResult } from "./trust.js";
-import { eligibilityForLagos, type Eligibility } from "./eligibility.js";
-import { scoreFit, type FitResult } from "./fit.js";
+import type { Profile } from "../profile/schema";
+import type { Job } from "./types";
+import { assessTrust, type History, type TrustResult } from "./trust";
+import { eligibilityForLagos, type Eligibility } from "./eligibility";
+import { scoreFit, type FitResult } from "./fit";
 
 export interface RankedJob {
   job: Job;

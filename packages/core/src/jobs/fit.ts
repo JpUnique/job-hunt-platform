@@ -1,6 +1,6 @@
-import type { Profile } from "../profile/schema.js";
-import type { Job } from "./types.js";
-import { mentions } from "../truth/check.js";
+import type { Profile } from "../profile/schema";
+import type { Job } from "./types";
+import { mentions } from "../truth/check";
 
 /** Common terms in engineering postings, used to spot what a posting asks for. */
 const VOCAB = [

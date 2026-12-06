@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { Tracker } from "../src/tracker/tracker.js";
+import { Tracker } from "../src/tracker/tracker";
 
 describe("tracker", () => {
   it("schedules follow-ups at 7 and 14 days and flags no reply at 21", () => {

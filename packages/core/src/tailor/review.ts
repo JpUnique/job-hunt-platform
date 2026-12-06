@@ -1,8 +1,8 @@
-import type { Profile } from "../profile/schema.js";
-import { indexBullets } from "../profile/schema.js";
-import type { CvDocument } from "../render/document.js";
-import { documentFromProfile } from "../render/document.js";
-import type { TailorPlan } from "./plan.js";
+import type { Profile } from "../profile/schema";
+import { indexBullets } from "../profile/schema";
+import type { CvDocument } from "../render/document";
+import { documentFromProfile } from "../render/document";
+import type { TailorPlan } from "./plan";
 
 /** One reviewable change. JP accepts or rejects each by id. */
 export interface Change {

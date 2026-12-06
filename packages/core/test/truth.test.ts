@@ -1,9 +1,9 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { parseProfile } from "../src/profile/schema.js";
-import { checkPlan, mentions } from "../src/truth/check.js";
-import { diffPlan, applyAccepted } from "../src/tailor/review.js";
-import type { TailorPlan } from "../src/tailor/plan.js";
+import { parseProfile } from "../src/profile/schema";
+import { checkPlan, mentions } from "../src/truth/check";
+import { diffPlan, applyAccepted } from "../src/tailor/review";
+import type { TailorPlan } from "../src/tailor/plan";
 
 const profile = parseProfile(JSON.parse(readFileSync(new URL("../../../data/profile.json", import.meta.url), "utf8")));
 

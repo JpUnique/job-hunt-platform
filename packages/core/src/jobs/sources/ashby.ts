@@ -1,6 +1,6 @@
-import type { Job, WatchedCompany } from "../types.js";
-import { getJson } from "../http.js";
-import { extractEmails } from "../text.js";
+import type { Job, WatchedCompany } from "../types";
+import { getJson } from "../http";
+import { extractEmails } from "../text";
 
 // Public Job Posting API: https://developers.ashbyhq.com/docs/public-job-posting-api
 interface AshbyJob {

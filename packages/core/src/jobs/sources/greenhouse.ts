@@ -1,6 +1,6 @@
-import type { Job, WatchedCompany } from "../types.js";
-import { getJson } from "../http.js";
-import { htmlToText, extractEmails } from "../text.js";
+import type { Job, WatchedCompany } from "../types";
+import { getJson } from "../http";
+import { htmlToText, extractEmails } from "../text";
 
 // Public Job Board API: https://developers.greenhouse.io/job-board.html
 interface GhJob {

@@ -1,4 +1,4 @@
-import type { Profile } from "../profile/schema.js";
+import type { Profile } from "../profile/schema";
 
 /**
  * What the renderer prints: a CV after tailoring. Built either straight from the

@@ -6,11 +6,11 @@
  */
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
-import { parseProfile } from "../profile/schema.js";
-import { tailor } from "../tailor/tailor.js";
-import { diffPlan, applyAccepted } from "../tailor/review.js";
-import { renderCvHtml } from "../render/cvHtml.js";
-import { htmlToPdf } from "../render/pdf.js";
+import { parseProfile } from "../profile/schema";
+import { tailor } from "../tailor/tailor";
+import { diffPlan, applyAccepted } from "../tailor/review";
+import { renderCvHtml } from "../render/cvHtml";
+import { htmlToPdf } from "../render/pdf";
 
 const args = process.argv.slice(2);
 const postingPath = args[0];

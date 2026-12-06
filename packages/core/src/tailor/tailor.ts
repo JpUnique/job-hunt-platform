@@ -1,8 +1,8 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
-import type { Profile } from "../profile/schema.js";
-import { TailorPlan } from "./plan.js";
-import { checkPlan, type CheckedPlan } from "../truth/check.js";
+import type { Profile } from "../profile/schema";
+import { TailorPlan } from "./plan";
+import { checkPlan, type CheckedPlan } from "../truth/check";
 
 export const DEFAULT_MODEL = process.env.CV_FORGE_MODEL ?? "claude-opus-5-5";
 

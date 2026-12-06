@@ -1,6 +1,6 @@
-import type { Job, WatchedCompany } from "../types.js";
-import { getText, robotsAllows } from "../http.js";
-import { htmlToText, extractEmails } from "../text.js";
+import type { Job, WatchedCompany } from "../types";
+import { getText, robotsAllows } from "../http";
+import { htmlToText, extractEmails } from "../text";
 
 /**
  * Reads schema.org JobPosting data that career pages embed for Google for Jobs.

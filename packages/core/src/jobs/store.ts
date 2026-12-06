@@ -1,5 +1,5 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
-import type { History } from "./trust.js";
+import type { History } from "./trust";
 
 /**
  * Local history of every role seen, so reposts and long-open roles can be spotted.

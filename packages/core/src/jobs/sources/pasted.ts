@@ -1,5 +1,5 @@
-import type { Job } from "../types.js";
-import { extractEmails } from "../text.js";
+import type { Job } from "../types";
+import { extractEmails } from "../text";
 
 /** A recruiter or HR post JP pasted in (from X, LinkedIn, WhatsApp, email). */
 export function fromPastedPost(input: { text: string; url?: string; company?: string; title?: string; poster?: string; postedAt?: string }): Job {

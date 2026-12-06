@@ -34,13 +34,20 @@ Runs on every model output, in code, not in the prompt:
 
 Violations revert to the original wording and are listed in the review.
 
+## Web app (`apps/web`)
+
+Next.js app with five screens: Home, Tailor a CV (paste posting, accept or reject each change, download the PDF, copy the cover note), Jobs (today's shortlist with reasons, hidden list, and a checker for pasted recruiter posts), Tracker (applications, follow-up reminders at 7 and 14 days, no-reply after 21, reply rates), and Portfolio (public page built from the same profile).
+
 ## Setup
+
+Needs Node 22+, pnpm, and Google Chrome (or set CHROME_PATH).
 
 ```
 pnpm install
-cp .env.example .env   # or: ant auth login
+cp .env.example apps/web/.env.local   # add ANTHROPIC_API_KEY, or run: ant auth login
 pnpm test
-pnpm cv:render
+pnpm --filter @cv-forge/web dev       # http://localhost:3000
+pnpm jobs:scan                        # refresh the shortlist (once a day is enough)
 ```
 
 Fonts: the layout uses Calibri; on Linux install Carlito (metrically identical).
