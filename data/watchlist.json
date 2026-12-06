@@ -1,0 +1,4 @@
+[
+  { "name": "GitLab", "domain": "gitlab.com", "ats": "greenhouse", "handle": "gitlab" },
+  { "name": "Canonical", "domain": "canonical.com", "ats": "greenhouse", "handle": "canonical" }
+]

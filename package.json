@@ -6,6 +6,7 @@
     "test": "pnpm -r test",
     "typecheck": "pnpm -r typecheck",
     "cv:render": "pnpm --filter @cv-forge/core exec tsx src/cli/render.ts",
-    "cv:tailor": "pnpm --filter @cv-forge/core exec tsx src/cli/tailor.ts"
+    "cv:tailor": "pnpm --filter @cv-forge/core exec tsx src/cli/tailor.ts",
+    "jobs:scan": "pnpm --filter @cv-forge/core exec tsx src/cli/scan.ts"
   }
 }
