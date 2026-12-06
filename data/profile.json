@@ -1,0 +1,103 @@
+{
+  "name": "Johnpaul Nwaekwu",
+  "location": "Lagos, Nigeria",
+  "phone": "+2349065868632",
+  "email": "jpunique1234@gmail.com",
+  "links": [
+    { "label": "https://github.com/JpUnique", "url": "https://github.com/JpUnique" },
+    { "label": "https://www.linkedin.com/in/johnpaul-nwaekwu-5a7053352", "url": "https://www.linkedin.com/in/johnpaul-nwaekwu-5a7053352" }
+  ],
+  "summary": {
+    "text": "Full-stack software engineer with 4+ years shipping production web products end to end with React/Next.js and TypeScript on Node.js and Go, Python backed by PostgreSQL, MongoDB and Redis. Designs clean, microservices, idempotent REST APIs, payment and webhook integrations, asynchronous workflow and background job systems, and runs them on AWS with CI/CD and Prometheus/Grafana monitoring. Uses AI coding tools such as Claude Code, Cursor daily to move faster, with tests and code review on every change.",
+    "claims": [
+      { "id": "years", "text": "4+ years shipping production web products end to end" },
+      { "id": "frontend", "text": "React/Next.js and TypeScript" },
+      { "id": "backend", "text": "Node.js and Go backends" },
+      { "id": "python", "text": "Python", "status": "unconfirmed" },
+      { "id": "data", "text": "PostgreSQL, MongoDB and Redis" },
+      { "id": "apis", "text": "idempotent REST APIs and microservices" },
+      { "id": "payments", "text": "payment and webhook integrations" },
+      { "id": "async", "text": "asynchronous workflow and background job systems" },
+      { "id": "ops", "text": "AWS with CI/CD and Prometheus/Grafana monitoring" },
+      { "id": "ai-tools", "text": "uses AI coding tools such as Claude Code and Cursor daily", "status": "unconfirmed" },
+      { "id": "quality", "text": "tests and code review on every change" }
+    ]
+  },
+  "skills": [
+    { "id": "frontend", "label": "Front-end", "items": [
+      { "name": "React" }, { "name": "Next.js" }, { "name": "TypeScript" }, { "name": "JavaScript (ES6+)" }, { "name": "HTML5/CSS" }, { "name": "Core Web Vitals" }, { "name": "Tailwind CSS" }, { "name": "shadcn/ui" } ] },
+    { "id": "backend", "label": "Back-end", "items": [
+      { "name": "Node.js" }, { "name": "NestJS" }, { "name": "Express.js" }, { "name": "Go" }, { "name": "Python", "status": "unconfirmed" } ] },
+    { "id": "databases", "label": "Databases", "items": [
+      { "name": "PostgreSQL" }, { "name": "MongoDB" }, { "name": "Redis" }, { "name": "Elasticsearch" } ] },
+    { "id": "cloud", "label": "Cloud and DevOps", "items": [
+      { "name": "AWS" }, { "name": "Cloudflare R2" }, { "name": "Docker" }, { "name": "Kubernetes" }, { "name": "Terraform" }, { "name": "Helm" }, { "name": "CI/CD" }, { "name": "GitHub Actions" } ] },
+    { "id": "tools", "label": "Tools", "items": [
+      { "name": "Claude Code", "status": "unconfirmed" }, { "name": "Cursor", "status": "unconfirmed" }, { "name": "Git and GitHub" }, { "name": "Jest" }, { "name": "Supertest" }, { "name": "Sentry" }, { "name": "Prometheus" }, { "name": "Grafana" } ] },
+    { "id": "integrations", "label": "Integrations", "items": [
+      { "name": "Paystack" }, { "name": "Stripe" }, { "name": "Onramper" }, { "name": "WhatsApp API" }, { "name": "Supabase" } ] }
+  ],
+  "roles": [
+    {
+      "id": "oyapass", "title": "Fullstack Engineer", "company": "OyaPass", "start": "March 2026", "end": "Present",
+      "bullets": [
+        { "id": "oyapass-platform", "text": "Build and run OyaPass, an exam-prep platform in Go, PostgreSQL, Next.js (React) and TypeScript, now serving 500+ registered and 300+ active students.", "skills": ["Go", "PostgreSQL", "Next.js", "React", "TypeScript", "product ownership"], "metrics": ["500+", "300+"] },
+        { "id": "oyapass-cbt", "text": "Built a low-bandwidth Next.js CBT app for full 180-question, 2-hour mock exams.", "skills": ["Next.js", "performance", "low-bandwidth"], "metrics": ["180-question", "2-hour"] },
+        { "id": "oyapass-queue", "text": "Designed the REST API and a durable PostgreSQL job queue for WhatsApp messaging, payments and background tasks.", "skills": ["REST APIs", "PostgreSQL", "job queues", "background jobs", "WhatsApp API"], "metrics": [] },
+        { "id": "oyapass-payments", "text": "Built idempotent Paystack payments with HMAC-SHA512 webhook verification, transaction locking and reconciliation, processing 378 successful payments to date.", "skills": ["Paystack", "payments", "webhooks", "idempotency", "security"], "metrics": ["378"] },
+        { "id": "oyapass-ai-pipeline", "text": "Built an AI-assisted question pipeline with independent answer verification, verifying 7,400+ questions in week one and growing the bank to 10,000+.", "skills": ["AI", "LLM", "data pipelines"], "metrics": ["7,400+", "10,000+"] },
+        { "id": "oyapass-coach", "text": "Built a rule-based study coach with score prediction, spaced repetition and placement recommendations to guide each student's revision.", "skills": ["recommendation", "product"], "metrics": [] },
+        { "id": "oyapass-ops", "text": "Ship with Docker and GitHub Actions, monitor with Sentry, Prometheus and Grafana, and keep encrypted backups on Cloudflare R2.", "skills": ["Docker", "GitHub Actions", "CI/CD", "Sentry", "Prometheus", "Grafana", "Cloudflare R2"], "metrics": [] }
+      ]
+    },
+    {
+      "id": "ea", "title": "Fullstack Engineer", "company": "EA Technologies", "start": "April 2024", "end": "November 2025",
+      "bullets": [
+        { "id": "ea-platform", "text": "Build and scale a multi-tenant event management platform with three other engineers using React/Next.js, Node.js and PostgreSQL, delivering organiser dashboards and real-time booking flows for 20+ events.", "skills": ["React", "Next.js", "Node.js", "PostgreSQL", "multi-tenancy", "real-time", "teamwork"], "metrics": ["20+"] },
+        { "id": "ea-rearchitect", "text": "Re-architected a React/TypeScript and Node.js (NestJS/Express) app on AWS ECS/EC2, cutting deployment times by 50% and supporting 30x traffic spikes without downtime.", "skills": ["React", "TypeScript", "Node.js", "NestJS", "Express.js", "AWS", "ECS", "EC2", "scalability"], "metrics": ["50%", "30x"] },
+        { "id": "ea-data-models", "text": "Designed PostgreSQL and MongoDB data models for multi-tenancy, improving API and UI query times by 30% and supporting 50% more tenants.", "skills": ["PostgreSQL", "MongoDB", "data modelling", "multi-tenancy"], "metrics": ["30%", "50%"] },
+        { "id": "ea-refunds", "text": "Built an end-to-end refund workflow across React, Node.js, Stripe with self-serve status tracking, cutting manual support tickets by 80%.", "skills": ["React", "Node.js", "Stripe", "payments"], "metrics": ["80%"] },
+        { "id": "ea-images-tests", "text": "Optimised image delivery with lazy loading, client compression and S3/CloudFront/WebP, cutting frontend asset load times by 50%; Jest/Supertest suites cut production bug escapes by 89%.", "skills": ["performance", "AWS", "S3", "CloudFront", "Jest", "Supertest", "testing"], "metrics": ["50%", "89%"] }
+      ]
+    },
+    {
+      "id": "terrace", "title": "Fullstack Engineer", "company": "TERRACE", "start": "August 2023", "end": "February 2024",
+      "bullets": [
+        { "id": "terrace-features", "text": "Built and shipped end-to-end features across a React/Next.js frontend and Node.js/TypeScript backend, cutting client-side rendering times by 45% for a more responsive product.", "skills": ["React", "Next.js", "Node.js", "TypeScript", "performance"], "metrics": ["45%"] },
+        { "id": "terrace-microservices", "text": "Designed and maintained REST APIs and asynchronous Node.js/TypeScript microservices that aggregate liquidity data from centralised and decentralised exchanges, improving calculation accuracy by 99.9%.", "skills": ["REST APIs", "microservices", "Node.js", "TypeScript", "crypto", "fintech"], "metrics": ["99.9%"] },
+        { "id": "terrace-batch", "text": "Modelled data in PostgreSQL and Redis and ran batch pipelines on AWS S3, processing 500+ data outlets within strict 15-minute windows.", "skills": ["PostgreSQL", "Redis", "AWS", "S3", "data pipelines"], "metrics": ["500+", "15-minute"] },
+        { "id": "terrace-redis", "text": "Used Redis for distributed caching and state management, reducing redundant database queries by 70% and guaranteeing idempotent processing.", "skills": ["Redis", "caching", "idempotency"], "metrics": ["70%"] },
+        { "id": "terrace-elastic", "text": "Integrated Elasticsearch for log aggregation and fast order-book history search, cutting data retrieval times by over 50%.", "skills": ["Elasticsearch", "search", "logging"], "metrics": ["50%"] },
+        { "id": "terrace-k8s", "text": "Deployed and scaled services on AWS with Kubernetes keeping them stable during periods of high market volatility.", "skills": ["AWS", "Kubernetes", "reliability"], "metrics": [] },
+        { "id": "terrace-automation", "text": "Worked with product and operations teams to scope and build internal automation tools, reducing manual workflows by 40%.", "skills": ["collaboration", "internal tools", "automation"], "metrics": ["40%"] }
+      ]
+    },
+    {
+      "id": "geosetrig", "title": "Fullstack Engineer", "company": "GEOSETRIG", "start": "March 2022", "end": "May 2023",
+      "bullets": [
+        { "id": "geo-ingestion", "text": "Owned critical dataset ingestion and reporting features end-to-end, building scalable Next.js and Node.js APIs alongside React user interfaces that increased user adoption by 35%.", "skills": ["Next.js", "Node.js", "React", "data ingestion", "ownership"], "metrics": ["35%"] },
+        { "id": "geo-ui", "text": "Leveraged shadcn and Tailwind CSS to rapidly prototype and ship accessible, high-performance frontend components, reducing UI development time by 30%.", "skills": ["shadcn/ui", "Tailwind CSS", "accessibility", "frontend"], "metrics": ["30%"] },
+        { "id": "geo-postgres", "text": "Scoped and led the technical implementation of complex relational schemas in PostgreSQL, optimizing queries to reduce latency by up to 40% and improve the core product experience.", "skills": ["PostgreSQL", "query optimisation", "technical leadership"], "metrics": ["40%"] },
+        { "id": "geo-infra", "text": "Provisioned and managed scalable cloud infrastructure using Kubernetes, Terraform, and Helm charts, increasing event-driven data processing throughput by 50% for multi-gigabyte payloads.", "skills": ["Kubernetes", "Terraform", "Helm", "infrastructure as code", "event-driven"], "metrics": ["50%"] },
+        { "id": "geo-search", "text": "Integrated Elasticsearch to power lightning-fast vector and full-text knowledge search features, improving query relevance scores by 25%.", "skills": ["Elasticsearch", "vector search", "full-text search"], "metrics": ["25%"] },
+        { "id": "geo-cicd", "text": "Engineered robust CI/CD pipelines using GitHub Actions, accelerating deployment frequency by 60% and enabling a rapid \"ship to learn\" product iteration cycle.", "skills": ["CI/CD", "GitHub Actions"], "metrics": ["60%"] },
+        { "id": "geo-observability", "text": "Implemented proactive observability using Prometheus, Grafana reducing mean time to resolution (MTTR) for API errors by 30% through automated alerting.", "skills": ["Prometheus", "Grafana", "observability", "alerting"], "metrics": ["30%"] }
+      ]
+    }
+  ],
+  "education": [
+    { "id": "futa", "text": "B.Tech. Applied Geophysics, Federal University of Technology, Akure", "dates": "November 2019 - 2024" }
+  ],
+  "certifications": ["NYSC Discharge Certificate (2025 - 2026)", "Project Management (2023 - 2025)"],
+  "projects": [
+    {
+      "id": "oyapass",
+      "name": "OyaPass",
+      "tagline": "Exam-prep platform serving 500+ registered and 300+ active students",
+      "roleId": "oyapass",
+      "built": ["Low-bandwidth CBT app for full 180-question, 2-hour mock exams", "Durable PostgreSQL job queue for WhatsApp messaging, payments and background tasks", "Idempotent Paystack payments with HMAC-SHA512 webhook verification", "AI-assisted question pipeline with independent answer verification", "Rule-based study coach with score prediction and spaced repetition"],
+      "outcomes": ["500+ registered, 300+ active students", "378 successful payments processed", "7,400+ questions verified in week one; bank grown to 10,000+"],
+      "stack": ["Go", "PostgreSQL", "Next.js", "TypeScript", "Docker", "GitHub Actions", "Sentry", "Prometheus", "Grafana", "Cloudflare R2"]
+    }
+  ]
+}
