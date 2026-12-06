@@ -5,3 +5,4 @@ out/
 .env.*
 !.env.example
 data/job-history.json
+data/applications.json

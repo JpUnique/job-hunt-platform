@@ -9,6 +9,7 @@ import { ingestAll } from "../jobs/ingest.js";
 import { rankJobs, jobKey } from "../jobs/rank.js";
 import { JobStore } from "../jobs/store.js";
 import type { WatchedCompany } from "../jobs/types.js";
+import { Tracker } from "../tracker/tracker.js";
 
 const args = process.argv.slice(2);
 const flag = (n: string, d: string) => {
@@ -20,6 +21,8 @@ const watchlist = JSON.parse(readFileSync(flag("watchlist", "../../data/watchlis
 const out = flag("out", "out");
 const store = new JobStore(flag("store", "../../data/job-history.json"));
 
+// Past reply rates from the tracker make companies and sources that answer rank higher.
+store.data.replyRates = new Tracker(flag("tracker", "../../data/applications.json")).replyRates();
 const { jobs, errors } = await ingestAll(watchlist);
 const ranked = rankJobs(profile, jobs, (key, job) => store.history(key, job.company, job.source));
 store.recordScan(new Map(jobs.map((j) => [jobKey(j), `${j.source}:${j.sourceId}`])));
