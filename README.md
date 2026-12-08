@@ -1,4 +1,4 @@
-# cv-forge
+# job-hunt-platform (cv-forge)
 
 Personal platform that tailors a CV to each job posting without ever inventing facts, and (coming next) finds verified, low-competition openings.
 
