@@ -51,7 +51,7 @@ Never commit `.env*` files or paste the API key into chats or issues.
 - Portfolio: add OyaPass screenshots/demo video and live/GitHub links to `projects[0].media` and `links`.
 - JP to confirm Python usage and AI-tools wording; then flip their `status` to `confirmed`.
 - .docx export (library already installed: `docx`).
-- New scope awaiting an approved plan (see the plan doc linked in the project): geoscience/oil-and-gas CV track, research-outreach trend study (professors, PhD researchers, research-hiring companies), and big-startup trend study.
+- New scope awaiting an approved plan (plan: https://claude.ai/artifact/ShLxXYwv9KaHSPR8HMi2Y1, awaiting approval; first plan: https://claude.ai/artifact/4hcZp7y159MW7zFZVvozPf): geoscience/oil-and-gas CV track, research-outreach trend study (professors, PhD researchers, research-hiring companies), and big-startup trend study.
 
 ## Conventions
 
