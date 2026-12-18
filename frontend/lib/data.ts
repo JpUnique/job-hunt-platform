@@ -3,8 +3,8 @@ import { readFileSync, existsSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { parseProfile, type Profile } from "@cv-forge/core";
 
-export const DATA_DIR = resolve(process.env.CV_FORGE_DATA ?? join(process.cwd(), "../../data"));
-export const OUT_DIR = resolve(process.env.CV_FORGE_OUT ?? join(process.cwd(), "../../packages/core/out"));
+export const DATA_DIR = resolve(process.env.CV_FORGE_DATA ?? join(process.cwd(), "../data"));
+export const OUT_DIR = resolve(process.env.CV_FORGE_OUT ?? join(process.cwd(), "../backend/core/out"));
 
 export function loadProfile(): Profile {
   return parseProfile(JSON.parse(readFileSync(join(DATA_DIR, "profile.json"), "utf8")));
