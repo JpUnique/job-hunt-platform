@@ -7,6 +7,9 @@
     "typecheck": "pnpm -r typecheck",
     "cv:render": "pnpm --filter @cv-forge/core exec tsx src/cli/render.ts",
     "cv:tailor": "pnpm --filter @cv-forge/core exec tsx src/cli/tailor.ts",
-    "jobs:scan": "pnpm --filter @cv-forge/core exec tsx src/cli/scan.ts"
+    "jobs:scan": "pnpm --filter @cv-forge/core exec tsx src/cli/scan.ts",
+    "fixtures:export": "pnpm --filter @cv-forge/core exec tsx test/exportFixtures.ts",
+    "backend:dev": "cd backend && uv run uvicorn app.main:app --reload",
+    "backend:test": "cd backend && uv run pytest && uv run ruff check ."
   }
 }

@@ -1,0 +1,30 @@
+[project]
+name = "cv-forge-backend"
+version = "0.1.0"
+description = "Python backend for cv-forge: profile, truth check, tailoring, jobs, tracker and model calls"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.168.3",
+    "uvicorn>=0.58.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]

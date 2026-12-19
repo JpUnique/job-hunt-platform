@@ -15,14 +15,14 @@ Personal platform that tailors a CV to each job posting without ever inventing f
 `pnpm jobs:scan` pulls postings from the companies in `data/watchlist.json` (Greenhouse, Lever, Ashby boards, or any careers page that publishes schema.org JobPosting data, robots.txt respected), plus Remotive and the monthly Hacker News "Who is hiring" thread. It then:
 
 - removes duplicates, keeping the company's own listing;
-- runs the trust check (`backend/core/src/jobs/trust.ts`): fee or payment requests, chat-app-only contacts, personal-email-only contacts, missing company, too-good-to-be-true pay, stale or closed postings, reposts and long-open roles (tracked in `data/job-history.json`), vague descriptions;
+- runs the trust check (`legacy/core/src/jobs/trust.ts`): fee or payment requests, chat-app-only contacts, personal-email-only contacts, missing company, too-good-to-be-true pay, stale or closed postings, reposts and long-open roles (tracked in `data/job-history.json`), vague descriptions;
 - checks whether someone in Lagos can actually be hired (US-only, EU-only, work-authorisation and clearance rules are hidden);
 - scores skill fit against the profile and the chance of a reply;
 - writes `out/shortlist.md` with every reason shown, and lists what was hidden and why.
 
 Recruiter posts from X, LinkedIn or WhatsApp are not scraped: paste them in and they go through the same checks (`fromPastedPost`).
 
-## The truth check (`backend/core/src/truth/check.ts`)
+## The truth check (`legacy/core/src/truth/check.ts`)
 
 Runs on every model output, in code, not in the prompt:
 

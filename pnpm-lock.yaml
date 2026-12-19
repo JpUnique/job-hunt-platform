@@ -12,7 +12,7 @@ importers:
     dependencies:
       '@cv-forge/core':
         specifier: workspace:*
-        version: link:../backend/core
+        version: link:../legacy/core
       next:
         specifier: ^16.5.0
         version: 16.5.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -39,7 +39,7 @@ importers:
         specifier: ^7.0.2
         version: 7.0.2
 
-  backend/core:
+  legacy/core:
     dependencies:
       '@anthropic-ai/sdk':
         specifier: ^1.17.0

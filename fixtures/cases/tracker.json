@@ -1,0 +1,251 @@
+[
+  {
+    "name": "follow-ups at 7 and 14 days, no reply at 21",
+    "fn": "tracker.scenario",
+    "input": {
+      "ops": [
+        {
+          "op": "add",
+          "now": "2026-12-01T00:00:00.000Z",
+          "app": {
+            "company": "Acme",
+            "title": "Engineer",
+            "url": "u",
+            "source": "greenhouse",
+            "status": "applied"
+          }
+        },
+        {
+          "op": "due",
+          "now": "2026-12-05T00:00:00.000Z"
+        },
+        {
+          "op": "due",
+          "now": "2026-12-08T00:00:00.000Z"
+        },
+        {
+          "op": "setStatus",
+          "id": "acme-engineer-1",
+          "status": "applied",
+          "note": "Followed up by email",
+          "now": "2026-12-08T00:00:00.000Z"
+        },
+        {
+          "op": "due",
+          "now": "2026-12-10T00:00:00.000Z"
+        },
+        {
+          "op": "due",
+          "now": "2026-12-15T00:00:00.000Z"
+        },
+        {
+          "op": "due",
+          "now": "2026-12-22T00:00:00.000Z"
+        }
+      ]
+    },
+    "expected": [
+      {
+        "company": "Acme",
+        "title": "Engineer",
+        "url": "u",
+        "source": "greenhouse",
+        "status": "applied",
+        "id": "acme-engineer-1",
+        "notes": [
+          "Followed up by email"
+        ],
+        "history": [
+          {
+            "at": "2026-12-01T00:00:00.000Z",
+            "status": "applied"
+          },
+          {
+            "at": "2026-12-08T00:00:00.000Z",
+            "status": "applied",
+            "note": "Followed up by email"
+          }
+        ],
+        "appliedAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "followUp": [],
+        "markNoReply": []
+      },
+      {
+        "followUp": [
+          {
+            "company": "Acme",
+            "title": "Engineer",
+            "url": "u",
+            "source": "greenhouse",
+            "status": "applied",
+            "id": "acme-engineer-1",
+            "notes": [
+              "Followed up by email"
+            ],
+            "history": [
+              {
+                "at": "2026-12-01T00:00:00.000Z",
+                "status": "applied"
+              },
+              {
+                "at": "2026-12-08T00:00:00.000Z",
+                "status": "applied",
+                "note": "Followed up by email"
+              }
+            ],
+            "appliedAt": "2026-12-01T00:00:00.000Z"
+          }
+        ],
+        "markNoReply": []
+      },
+      null,
+      {
+        "followUp": [],
+        "markNoReply": []
+      },
+      {
+        "followUp": [
+          {
+            "company": "Acme",
+            "title": "Engineer",
+            "url": "u",
+            "source": "greenhouse",
+            "status": "applied",
+            "id": "acme-engineer-1",
+            "notes": [
+              "Followed up by email"
+            ],
+            "history": [
+              {
+                "at": "2026-12-01T00:00:00.000Z",
+                "status": "applied"
+              },
+              {
+                "at": "2026-12-08T00:00:00.000Z",
+                "status": "applied",
+                "note": "Followed up by email"
+              }
+            ],
+            "appliedAt": "2026-12-01T00:00:00.000Z"
+          }
+        ],
+        "markNoReply": []
+      },
+      {
+        "followUp": [],
+        "markNoReply": [
+          {
+            "company": "Acme",
+            "title": "Engineer",
+            "url": "u",
+            "source": "greenhouse",
+            "status": "applied",
+            "id": "acme-engineer-1",
+            "notes": [
+              "Followed up by email"
+            ],
+            "history": [
+              {
+                "at": "2026-12-01T00:00:00.000Z",
+                "status": "applied"
+              },
+              {
+                "at": "2026-12-08T00:00:00.000Z",
+                "status": "applied",
+                "note": "Followed up by email"
+              }
+            ],
+            "appliedAt": "2026-12-01T00:00:00.000Z"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "reply rates by source",
+    "fn": "tracker.scenario",
+    "input": {
+      "ops": [
+        {
+          "op": "add",
+          "now": "2026-12-01T00:00:00.000Z",
+          "app": {
+            "company": "A",
+            "title": "x",
+            "url": "u",
+            "source": "hn",
+            "status": "applied"
+          }
+        },
+        {
+          "op": "add",
+          "now": "2026-12-01T00:00:00.000Z",
+          "app": {
+            "company": "B",
+            "title": "x",
+            "url": "u",
+            "source": "hn",
+            "status": "applied"
+          }
+        },
+        {
+          "op": "setStatus",
+          "id": "a-x-1",
+          "status": "interview",
+          "now": "2026-12-02T00:00:00.000Z"
+        },
+        {
+          "op": "replyRates"
+        }
+      ]
+    },
+    "expected": [
+      {
+        "company": "A",
+        "title": "x",
+        "url": "u",
+        "source": "hn",
+        "status": "interview",
+        "id": "a-x-1",
+        "notes": [],
+        "history": [
+          {
+            "at": "2026-12-01T00:00:00.000Z",
+            "status": "applied"
+          },
+          {
+            "at": "2026-12-02T00:00:00.000Z",
+            "status": "interview"
+          }
+        ],
+        "appliedAt": "2026-12-01T00:00:00.000Z",
+        "lastContactAt": "2026-12-02T00:00:00.000Z"
+      },
+      {
+        "company": "B",
+        "title": "x",
+        "url": "u",
+        "source": "hn",
+        "status": "applied",
+        "id": "b-x-2",
+        "notes": [],
+        "history": [
+          {
+            "at": "2026-12-01T00:00:00.000Z",
+            "status": "applied"
+          }
+        ],
+        "appliedAt": "2026-12-01T00:00:00.000Z"
+      },
+      null,
+      {
+        "source": {
+          "hn": 0.5
+        },
+        "company": {}
+      }
+    ]
+  }
+]
