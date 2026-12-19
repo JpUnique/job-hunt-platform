@@ -1,0 +1,760 @@
+[
+  {
+    "name": "Greenhouse double-encoded HTML",
+    "fn": "sources.greenhouse",
+    "input": {
+      "company": {
+        "name": "Acme",
+        "domain": "acme.com",
+        "ats": "greenhouse",
+        "handle": "acme"
+      },
+      "data": {
+        "jobs": [
+          {
+            "id": 7,
+            "title": "Software Engineer",
+            "updated_at": "2026-12-01T00:00:00Z",
+            "location": {
+              "name": "Remote - EMEA"
+            },
+            "absolute_url": "https://x/7",
+            "content": "&lt;p&gt;Build &amp;amp; ship&lt;/p&gt;"
+          }
+        ]
+      }
+    },
+    "expected": [
+      {
+        "source": "greenhouse",
+        "sourceId": "7",
+        "company": "Acme",
+        "companyDomain": "acme.com",
+        "title": "Software Engineer",
+        "url": "https://x/7",
+        "applyUrl": "https://x/7",
+        "location": "Remote - EMEA",
+        "remote": true,
+        "postedAt": null,
+        "updatedAt": "2026-12-01T00:00:00Z",
+        "description": "Build & ship",
+        "contactEmails": []
+      }
+    ]
+  },
+  {
+    "name": "Lever posting",
+    "fn": "sources.lever",
+    "input": {
+      "company": {
+        "name": "B",
+        "ats": "lever",
+        "handle": "b"
+      },
+      "data": [
+        {
+          "id": "x",
+          "text": "Backend Engineer",
+          "createdAt": 1764547200000,
+          "hostedUrl": "https://jobs.lever.co/b/x",
+          "workplaceType": "remote",
+          "categories": {
+            "location": "Remote"
+          },
+          "descriptionPlain": "Go and Postgres",
+          "lists": [
+            {
+              "text": "You have",
+              "content": "<li>Go</li>"
+            }
+          ]
+        }
+      ]
+    },
+    "expected": [
+      {
+        "source": "lever",
+        "sourceId": "x",
+        "company": "B",
+        "title": "Backend Engineer",
+        "url": "https://jobs.lever.co/b/x",
+        "location": "Remote",
+        "remote": true,
+        "postedAt": "2025-12-01T00:00:00.000Z",
+        "updatedAt": null,
+        "description": "Go and Postgres\n\nYou have\nGo",
+        "contactEmails": []
+      }
+    ]
+  },
+  {
+    "name": "Ashby posting",
+    "fn": "sources.ashby",
+    "input": {
+      "company": {
+        "name": "C",
+        "ats": "ashby",
+        "handle": "c"
+      },
+      "data": {
+        "jobs": [
+          {
+            "title": "Engineer",
+            "jobUrl": "https://jobs.ashbyhq.com/c/1",
+            "isRemote": true,
+            "publishedAt": "2026-12-01T00:00:00Z",
+            "descriptionPlain": "x"
+          }
+        ]
+      }
+    },
+    "expected": [
+      {
+        "source": "ashby",
+        "sourceId": "https://jobs.ashbyhq.com/c/1",
+        "company": "C",
+        "title": "Engineer",
+        "url": "https://jobs.ashbyhq.com/c/1",
+        "location": "",
+        "remote": true,
+        "postedAt": "2026-12-01T00:00:00Z",
+        "updatedAt": null,
+        "description": "x",
+        "contactEmails": []
+      }
+    ]
+  },
+  {
+    "name": "Remotive with attribution",
+    "fn": "sources.remotive",
+    "input": {
+      "data": {
+        "jobs": [
+          {
+            "id": 3,
+            "url": "https://remotive.com/x",
+            "title": "Dev",
+            "company_name": "D",
+            "publication_date": "2026-12-01T10:00:00",
+            "candidate_required_location": "Worldwide",
+            "description": "<p>Hi</p>"
+          }
+        ]
+      }
+    },
+    "expected": [
+      {
+        "source": "remotive",
+        "sourceId": "3",
+        "company": "D",
+        "title": "Dev",
+        "url": "https://remotive.com/x",
+        "location": "Worldwide",
+        "remote": true,
+        "postedAt": "2026-12-01T10:00:00.000Z",
+        "updatedAt": null,
+        "description": "Hi",
+        "contactEmails": [],
+        "attribution": "Source: Remotive (remotive.com)"
+      }
+    ]
+  },
+  {
+    "name": "HN Who is hiring comment",
+    "fn": "sources.hn",
+    "input": {
+      "item": {
+        "id": 42,
+        "author": "founder1",
+        "created_at": "2026-12-01T16:00:00Z",
+        "text": "Acme | Senior Full-stack Engineer | REMOTE (Worldwide) | $120k-$160k | https://acme.com/careers<p>We use TypeScript. Email jobs [at] acme [dot] com"
+      }
+    },
+    "expected": {
+      "source": "hn",
+      "sourceId": "42",
+      "company": "Acme",
+      "companyDomain": "acme.com",
+      "title": "Senior Full-stack Engineer",
+      "url": "https://news.ycombinator.com/item?id=42",
+      "location": "REMOTE (Worldwide)",
+      "remote": true,
+      "postedAt": "2026-12-01T16:00:00Z",
+      "updatedAt": null,
+      "description": "Acme | Senior Full-stack Engineer | REMOTE (Worldwide) | $120k-$160k | https://acme.com/careersWe use TypeScript. Email jobs [at] acme [dot] com",
+      "contactEmails": [
+        "jobs@acme.com"
+      ],
+      "poster": "founder1"
+    }
+  },
+  {
+    "name": "schema.org JobPosting",
+    "fn": "sources.jsonld",
+    "input": {
+      "url": "https://zed.io/careers/1",
+      "html": "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"JobPosting\",\"title\":\"Full-stack Engineer\",\"datePosted\":\"2026-11-30\",\"validThrough\":\"2027-01-30\",\"jobLocationType\":\"TELECOMMUTE\",\"applicantLocationRequirements\":{\"@type\":\"Country\",\"name\":\"Nigeria\"},\"hiringOrganization\":{\"@type\":\"Organization\",\"name\":\"Zed\",\"sameAs\":\"https://zed.io\"},\"description\":\"&lt;p&gt;React&lt;/p&gt;\"}</script>"
+    },
+    "expected": [
+      {
+        "source": "careers-page",
+        "sourceId": "https://zed.io/careers/1",
+        "company": "Zed",
+        "companyDomain": "zed.io",
+        "title": "Full-stack Engineer",
+        "url": "https://zed.io/careers/1",
+        "location": "Remote (Nigeria)",
+        "remote": true,
+        "postedAt": "2026-11-30",
+        "updatedAt": null,
+        "description": "React\n\nValid through: 2027-01-30",
+        "contactEmails": []
+      }
+    ]
+  },
+  {
+    "name": "robots.txt rules for any agent",
+    "fn": "http.parseRobots",
+    "input": {
+      "text": "User-agent: Googlebot\nDisallow: /a\nUser-agent: *\nDisallow: /private\n"
+    },
+    "expected": [
+      "/private"
+    ]
+  },
+  {
+    "name": "HTML list to text",
+    "fn": "text.htmlToText",
+    "input": {
+      "html": "<ul><li>One</li><li>Two</li></ul>"
+    },
+    "expected": "- One\n- Two"
+  },
+  {
+    "name": "pasted recruiter post",
+    "fn": "sources.pasted",
+    "input": {
+      "text": "URGENT HIRING!!! Remote developer, earn $2,000 per week, no experience needed. DM on Telegram to apply. hr.jobs2026@gmail.com"
+    },
+    "expected": {
+      "source": "pasted",
+      "sourceId": "pasted-5qt74v",
+      "company": "",
+      "title": "URGENT HIRING!!! Remote developer, earn $2,000 per week, no experience needed. DM on Telegram to apply. hr.jobs2026@gmai",
+      "url": "",
+      "location": "Remote",
+      "remote": true,
+      "postedAt": null,
+      "updatedAt": null,
+      "description": "URGENT HIRING!!! Remote developer, earn $2,000 per week, no experience needed. DM on Telegram to apply. hr.jobs2026@gmail.com",
+      "contactEmails": [
+        "hr.jobs2026@gmail.com"
+      ]
+    }
+  },
+  {
+    "name": "fresh ATS listing is trusted",
+    "fn": "trust.assess",
+    "input": {
+      "job": {
+        "source": "greenhouse",
+        "sourceId": "1",
+        "company": "Acme",
+        "companyDomain": "acme.com",
+        "title": "Senior Full-stack Engineer",
+        "url": "https://boards.greenhouse.io/acme/jobs/1",
+        "applyUrl": "https://boards.greenhouse.io/acme/jobs/1",
+        "location": "Remote (Worldwide)",
+        "remote": true,
+        "postedAt": "2026-12-03T10:00:00Z",
+        "updatedAt": null,
+        "description": "We are hiring a full-stack engineer to build our payments platform with React, Next.js, TypeScript, Node.js and PostgreSQL on AWS. You will own features end to end, design REST APIs, work with Stripe webhooks, and improve performance. We hire anywhere in the world. You will own features end to end, design REST APIs, work with Stripe webhooks, and improve performance. We hire anywhere in the world. You will own features end to end, design REST APIs, work with Stripe webhooks, and improve performance. We hire anywhere in the world. ",
+        "contactEmails": []
+      },
+      "history": {},
+      "now": "2026-12-07T09:00:00Z"
+    },
+    "expected": {
+      "score": 100,
+      "verdict": "ok",
+      "reasons": [],
+      "responseScore": 70,
+      "responseReasons": [
+        "Listed on the company's own hiring system.",
+        "Posted in the last 7 days."
+      ]
+    }
+  },
+  {
+    "name": "fee request is hidden",
+    "fn": "trust.assess",
+    "input": {
+      "job": {
+        "source": "greenhouse",
+        "sourceId": "1",
+        "company": "Acme",
+        "companyDomain": "acme.com",
+        "title": "Senior Full-stack Engineer",
+        "url": "https://boards.greenhouse.io/acme/jobs/1",
+        "applyUrl": "https://boards.greenhouse.io/acme/jobs/1",
+        "location": "Remote (Worldwide)",
+        "remote": true,
+        "postedAt": "2026-12-03T10:00:00Z",
+        "updatedAt": null,
+        "description": "We are hiring a full-stack engineer to build our payments platform with React, Next.js, TypeScript, Node.js and PostgreSQL on AWS. You will own features end to end, design REST APIs, work with Stripe webhooks, and improve performance. We hire anywhere in the world. You will own features end to end, design REST APIs, work with Stripe webhooks, and improve performance. We hire anywhere in the world. You will own features end to end, design REST APIs, work with Stripe webhooks, and improve performance. We hire anywhere in the world.  Successful candidates pay a training fee of $50 before starting.",
+        "contactEmails": []
+      },
+      "history": {},
+      "now": "2026-12-07T09:00:00Z"
+    },
+    "expected": {
+      "score": 100,
+      "verdict": "hide",
+      "reasons": [
+        "Asks for a fee, payment, bank details or equipment purchase."
+      ],
+      "responseScore": 0,
+      "responseReasons": [
+        "Listed on the company's own hiring system.",
+        "Posted in the last 7 days.",
+        "States a salary."
+      ]
+    }
+  },
+  {
+    "name": "chat-app-only post is hidden",
+    "fn": "trust.assess",
+    "input": {
+      "job": {
+        "source": "pasted",
+        "sourceId": "1",
+        "company": "",
+        "title": "Senior Full-stack Engineer",
+        "url": "https://boards.greenhouse.io/acme/jobs/1",
+        "applyUrl": "https://boards.greenhouse.io/acme/jobs/1",
+        "location": "Remote (Worldwide)",
+        "remote": true,
+        "postedAt": null,
+        "updatedAt": null,
+        "description": "URGENT HIRING!!! Remote developer, earn $2,000 per week, no experience needed. DM on Telegram to apply. hr.jobs2026@gmail.com",
+        "contactEmails": [
+          "hr.jobs2026@gmail.com"
+        ]
+      },
+      "history": {},
+      "now": "2026-12-07T09:00:00Z"
+    },
+    "expected": {
+      "score": 0,
+      "verdict": "hide",
+      "reasons": [
+        "No company named.",
+        "Pay or promise that sounds too good to be true.",
+        "Contact is only a personal email (hr.jobs2026@gmail.com).",
+        "No posting date.",
+        "Very short description.",
+        "Names no concrete technologies."
+      ],
+      "responseScore": 48,
+      "responseReasons": [
+        "States a salary."
+      ]
+    }
+  },
+  {
+    "name": "stale and reposted listing is hidden",
+    "fn": "trust.assess",
+    "input": {
+      "job": {
+        "source": "greenhouse",
+        "sourceId": "1",
+        "company": "Acme",
+        "companyDomain": "acme.com",
+        "title": "Senior Full-stack Engineer",
+        "url": "https://boards.greenhouse.io/acme/jobs/1",
+        "applyUrl": "https://boards.greenhouse.io/acme/jobs/1",
+        "location": "Remote (Worldwide)",
+        "remote": true,
+        "postedAt": "2026-09-01T00:00:00Z",
+        "updatedAt": null,
+        "description": "We are hiring a full-stack engineer to build our payments platform with React, Next.js, TypeScript, Node.js and PostgreSQL on AWS. You will own features end to end, design REST APIs, work with Stripe webhooks, and improve performance. We hire anywhere in the world. You will own features end to end, design REST APIs, work with Stripe webhooks, and improve performance. We hire anywhere in the world. You will own features end to end, design REST APIs, work with Stripe webhooks, and improve performance. We hire anywhere in the world. ",
+        "contactEmails": []
+      },
+      "history": {
+        "timesSeen": 4,
+        "firstSeen": "2026-08-01T00:00:00Z"
+      },
+      "now": "2026-12-07T09:00:00Z"
+    },
+    "expected": {
+      "score": 15,
+      "verdict": "hide",
+      "reasons": [
+        "Posted 97 days ago.",
+        "Reposted 4 times since 2026-08-01.",
+        "Open for 128 days."
+      ],
+      "responseScore": 55,
+      "responseReasons": [
+        "Listed on the company's own hiring system."
+      ]
+    }
+  },
+  {
+    "name": "closed posting is hidden",
+    "fn": "trust.assess",
+    "input": {
+      "job": {
+        "source": "greenhouse",
+        "sourceId": "1",
+        "company": "Acme",
+        "companyDomain": "acme.com",
+        "title": "Senior Full-stack Engineer",
+        "url": "https://boards.greenhouse.io/acme/jobs/1",
+        "applyUrl": "https://boards.greenhouse.io/acme/jobs/1",
+        "location": "Remote (Worldwide)",
+        "remote": true,
+        "postedAt": "2026-12-03T10:00:00Z",
+        "updatedAt": null,
+        "description": "We are hiring a full-stack engineer to build our payments platform with React, Next.js, TypeScript, Node.js and PostgreSQL on AWS. You will own features end to end, design REST APIs, work with Stripe webhooks, and improve performance. We hire anywhere in the world. You will own features end to end, design REST APIs, work with Stripe webhooks, and improve performance. We hire anywhere in the world. You will own features end to end, design REST APIs, work with Stripe webhooks, and improve performance. We hire anywhere in the world. \n\nValid through: 2026-11-01",
+        "contactEmails": []
+      },
+      "history": {},
+      "now": "2026-12-07T09:00:00Z"
+    },
+    "expected": {
+      "score": 100,
+      "verdict": "hide",
+      "reasons": [
+        "Closed on 2026-11-01."
+      ],
+      "responseScore": 0,
+      "responseReasons": [
+        "Listed on the company's own hiring system.",
+        "Posted in the last 7 days."
+      ]
+    }
+  },
+  {
+    "name": "US-only is rejected",
+    "fn": "eligibility.lagos",
+    "input": {
+      "job": {
+        "source": "greenhouse",
+        "sourceId": "1",
+        "company": "Acme",
+        "companyDomain": "acme.com",
+        "title": "Senior Full-stack Engineer",
+        "url": "https://boards.greenhouse.io/acme/jobs/1",
+        "applyUrl": "https://boards.greenhouse.io/acme/jobs/1",
+        "location": "Remote (US only)",
+        "remote": true,
+        "postedAt": "2026-12-03T10:00:00Z",
+        "updatedAt": null,
+        "description": "Must be authorized to work in the United States.",
+        "contactEmails": []
+      }
+    },
+    "expected": {
+      "result": "no",
+      "reason": "Location rule excludes Nigeria: \"US only\"."
+    }
+  },
+  {
+    "name": "worldwide is accepted",
+    "fn": "eligibility.lagos",
+    "input": {
+      "job": {
+        "source": "greenhouse",
+        "sourceId": "1",
+        "company": "Acme",
+        "companyDomain": "acme.com",
+        "title": "Senior Full-stack Engineer",
+        "url": "https://boards.greenhouse.io/acme/jobs/1",
+        "applyUrl": "https://boards.greenhouse.io/acme/jobs/1",
+        "location": "Remote (Worldwide)",
+        "remote": true,
+        "postedAt": "2026-12-03T10:00:00Z",
+        "updatedAt": null,
+        "description": "We are hiring a full-stack engineer to build our payments platform with React, Next.js, TypeScript, Node.js and PostgreSQL on AWS. You will own features end to end, design REST APIs, work with Stripe webhooks, and improve performance. We hire anywhere in the world. You will own features end to end, design REST APIs, work with Stripe webhooks, and improve performance. We hire anywhere in the world. You will own features end to end, design REST APIs, work with Stripe webhooks, and improve performance. We hire anywhere in the world. ",
+        "contactEmails": []
+      }
+    },
+    "expected": {
+      "result": "yes",
+      "reason": "Open to \"Worldwide\"."
+    }
+  },
+  {
+    "name": "EMEA is accepted",
+    "fn": "eligibility.lagos",
+    "input": {
+      "job": {
+        "source": "greenhouse",
+        "sourceId": "1",
+        "company": "Acme",
+        "companyDomain": "acme.com",
+        "title": "Senior Full-stack Engineer",
+        "url": "https://boards.greenhouse.io/acme/jobs/1",
+        "applyUrl": "https://boards.greenhouse.io/acme/jobs/1",
+        "location": "Remote - EMEA",
+        "remote": true,
+        "postedAt": "2026-12-03T10:00:00Z",
+        "updatedAt": null,
+        "description": "x",
+        "contactEmails": []
+      }
+    },
+    "expected": {
+      "result": "yes",
+      "reason": "Open to \"EMEA\"."
+    }
+  },
+  {
+    "name": "remote with no country rule is unclear",
+    "fn": "eligibility.lagos",
+    "input": {
+      "job": {
+        "source": "greenhouse",
+        "sourceId": "1",
+        "company": "Acme",
+        "companyDomain": "acme.com",
+        "title": "Senior Full-stack Engineer",
+        "url": "https://boards.greenhouse.io/acme/jobs/1",
+        "applyUrl": "https://boards.greenhouse.io/acme/jobs/1",
+        "location": "Remote",
+        "remote": true,
+        "postedAt": "2026-12-03T10:00:00Z",
+        "updatedAt": null,
+        "description": "React role",
+        "contactEmails": []
+      }
+    },
+    "expected": {
+      "result": "unclear",
+      "reason": "Remote, but the posting does not say which countries it hires from."
+    }
+  },
+  {
+    "name": "dedupes, prefers the company board, hides ineligible",
+    "fn": "rank.jobs",
+    "input": {
+      "now": "2026-12-07T09:00:00Z",
+      "jobs": [
+        {
+          "source": "remotive",
+          "sourceId": "r1",
+          "company": "Acme",
+          "companyDomain": "acme.com",
+          "title": "Senior Full-stack Engineer",
+          "url": "https://remotive.com/1",
+          "applyUrl": "https://boards.greenhouse.io/acme/jobs/1",
+          "location": "Remote (Worldwide)",
+          "remote": true,
+          "postedAt": "2026-12-03T10:00:00Z",
+          "updatedAt": null,
+          "description": "We are hiring a full-stack engineer to build our payments platform with React, Next.js, TypeScript, Node.js and PostgreSQL on AWS. You will own features end to end, design REST APIs, work with Stripe webhooks, and improve performance. We hire anywhere in the world. You will own features end to end, design REST APIs, work with Stripe webhooks, and improve performance. We hire anywhere in the world. You will own features end to end, design REST APIs, work with Stripe webhooks, and improve performance. We hire anywhere in the world. ",
+          "contactEmails": []
+        },
+        {
+          "source": "greenhouse",
+          "sourceId": "1",
+          "company": "Acme",
+          "companyDomain": "acme.com",
+          "title": "Senior Full-stack Engineer",
+          "url": "https://boards.greenhouse.io/acme/jobs/1",
+          "applyUrl": "https://boards.greenhouse.io/acme/jobs/1",
+          "location": "Remote (Worldwide)",
+          "remote": true,
+          "postedAt": "2026-12-03T10:00:00Z",
+          "updatedAt": null,
+          "description": "We are hiring a full-stack engineer to build our payments platform with React, Next.js, TypeScript, Node.js and PostgreSQL on AWS. You will own features end to end, design REST APIs, work with Stripe webhooks, and improve performance. We hire anywhere in the world. You will own features end to end, design REST APIs, work with Stripe webhooks, and improve performance. We hire anywhere in the world. You will own features end to end, design REST APIs, work with Stripe webhooks, and improve performance. We hire anywhere in the world. ",
+          "contactEmails": []
+        },
+        {
+          "source": "greenhouse",
+          "sourceId": "2",
+          "company": "Bigco",
+          "companyDomain": "acme.com",
+          "title": "Backend Engineer",
+          "url": "https://boards.greenhouse.io/acme/jobs/1",
+          "applyUrl": "https://boards.greenhouse.io/acme/jobs/1",
+          "location": "Remote (US only)",
+          "remote": true,
+          "postedAt": "2026-12-03T10:00:00Z",
+          "updatedAt": null,
+          "description": "We are hiring a full-stack engineer to build our payments platform with React, Next.js, TypeScript, Node.js and PostgreSQL on AWS. You will own features end to end, design REST APIs, work with Stripe webhooks, and improve performance. We hire anywhere in the world. You will own features end to end, design REST APIs, work with Stripe webhooks, and improve performance. We hire anywhere in the world. You will own features end to end, design REST APIs, work with Stripe webhooks, and improve performance. We hire anywhere in the world. ",
+          "contactEmails": []
+        },
+        {
+          "source": "greenhouse",
+          "sourceId": "3",
+          "company": "Rusty",
+          "companyDomain": "acme.com",
+          "title": "Senior Rust Engineer",
+          "url": "https://boards.greenhouse.io/acme/jobs/1",
+          "applyUrl": "https://boards.greenhouse.io/acme/jobs/1",
+          "location": "Remote (Worldwide)",
+          "remote": true,
+          "postedAt": "2026-12-03T10:00:00Z",
+          "updatedAt": null,
+          "description": "We are hiring a full-stack engineer to build our payments platform with Rust, Kotlin, Scala and Kafka on AWS. You will own features end to end, design gRPC and Kafka, and improve performance. We hire anywhere in the world. You will own features end to end, design gRPC and Kafka, and improve performance. We hire anywhere in the world. You will own features end to end, design gRPC and Kafka, and improve performance. We hire anywhere in the world. ",
+          "contactEmails": []
+        }
+      ]
+    },
+    "expected": [
+      {
+        "job": {
+          "source": "greenhouse",
+          "sourceId": "1",
+          "company": "Acme",
+          "companyDomain": "acme.com",
+          "title": "Senior Full-stack Engineer",
+          "url": "https://boards.greenhouse.io/acme/jobs/1",
+          "applyUrl": "https://boards.greenhouse.io/acme/jobs/1",
+          "location": "Remote (Worldwide)",
+          "remote": true,
+          "postedAt": "2026-12-03T10:00:00Z",
+          "updatedAt": null,
+          "description": "We are hiring a full-stack engineer to build our payments platform with React, Next.js, TypeScript, Node.js and PostgreSQL on AWS. You will own features end to end, design REST APIs, work with Stripe webhooks, and improve performance. We hire anywhere in the world. You will own features end to end, design REST APIs, work with Stripe webhooks, and improve performance. We hire anywhere in the world. You will own features end to end, design REST APIs, work with Stripe webhooks, and improve performance. We hire anywhere in the world. ",
+          "contactEmails": []
+        },
+        "key": "acme::fullstackengineer",
+        "trust": {
+          "score": 100,
+          "verdict": "ok",
+          "reasons": [],
+          "responseScore": 70,
+          "responseReasons": [
+            "Listed on the company's own hiring system.",
+            "Posted in the last 7 days."
+          ]
+        },
+        "eligibility": {
+          "result": "yes",
+          "reason": "Open to \"Worldwide\"."
+        },
+        "fit": {
+          "score": 100,
+          "matched": [
+            "React",
+            "Next.js",
+            "TypeScript",
+            "Node.js",
+            "REST",
+            "PostgreSQL",
+            "AWS",
+            "Stripe",
+            "payments"
+          ],
+          "missing": [],
+          "seniority": "match"
+        },
+        "rank": 91,
+        "hidden": false
+      },
+      {
+        "job": {
+          "source": "greenhouse",
+          "sourceId": "2",
+          "company": "Bigco",
+          "companyDomain": "acme.com",
+          "title": "Backend Engineer",
+          "url": "https://boards.greenhouse.io/acme/jobs/1",
+          "applyUrl": "https://boards.greenhouse.io/acme/jobs/1",
+          "location": "Remote (US only)",
+          "remote": true,
+          "postedAt": "2026-12-03T10:00:00Z",
+          "updatedAt": null,
+          "description": "We are hiring a full-stack engineer to build our payments platform with React, Next.js, TypeScript, Node.js and PostgreSQL on AWS. You will own features end to end, design REST APIs, work with Stripe webhooks, and improve performance. We hire anywhere in the world. You will own features end to end, design REST APIs, work with Stripe webhooks, and improve performance. We hire anywhere in the world. You will own features end to end, design REST APIs, work with Stripe webhooks, and improve performance. We hire anywhere in the world. ",
+          "contactEmails": []
+        },
+        "key": "bigco::backendengineer",
+        "trust": {
+          "score": 100,
+          "verdict": "ok",
+          "reasons": [],
+          "responseScore": 70,
+          "responseReasons": [
+            "Listed on the company's own hiring system.",
+            "Posted in the last 7 days."
+          ]
+        },
+        "eligibility": {
+          "result": "no",
+          "reason": "Location rule excludes Nigeria: \"US only\"."
+        },
+        "fit": {
+          "score": 100,
+          "matched": [
+            "React",
+            "Next.js",
+            "TypeScript",
+            "Node.js",
+            "REST",
+            "PostgreSQL",
+            "AWS",
+            "Stripe",
+            "payments"
+          ],
+          "missing": [],
+          "seniority": "match"
+        },
+        "rank": 91,
+        "hidden": true,
+        "hiddenReason": "Location rule excludes Nigeria: \"US only\"."
+      },
+      {
+        "job": {
+          "source": "greenhouse",
+          "sourceId": "3",
+          "company": "Rusty",
+          "companyDomain": "acme.com",
+          "title": "Senior Rust Engineer",
+          "url": "https://boards.greenhouse.io/acme/jobs/1",
+          "applyUrl": "https://boards.greenhouse.io/acme/jobs/1",
+          "location": "Remote (Worldwide)",
+          "remote": true,
+          "postedAt": "2026-12-03T10:00:00Z",
+          "updatedAt": null,
+          "description": "We are hiring a full-stack engineer to build our payments platform with Rust, Kotlin, Scala and Kafka on AWS. You will own features end to end, design gRPC and Kafka, and improve performance. We hire anywhere in the world. You will own features end to end, design gRPC and Kafka, and improve performance. We hire anywhere in the world. You will own features end to end, design gRPC and Kafka, and improve performance. We hire anywhere in the world. ",
+          "contactEmails": []
+        },
+        "key": "rusty::rustengineer",
+        "trust": {
+          "score": 100,
+          "verdict": "ok",
+          "reasons": [],
+          "responseScore": 70,
+          "responseReasons": [
+            "Listed on the company's own hiring system.",
+            "Posted in the last 7 days."
+          ]
+        },
+        "eligibility": {
+          "result": "yes",
+          "reason": "Open to \"Worldwide\"."
+        },
+        "fit": {
+          "score": 32,
+          "matched": [
+            "AWS",
+            "payments"
+          ],
+          "missing": [
+            "Kotlin",
+            "Rust",
+            "Scala",
+            "gRPC",
+            "Kafka"
+          ],
+          "seniority": "match"
+        },
+        "rank": 60,
+        "hidden": true,
+        "hiddenReason": "Low skill match."
+      }
+    ]
+  }
+]
