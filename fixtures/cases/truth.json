@@ -2165,6 +2165,1158 @@
     }
   },
   {
+    "name": "duplicate bullet, unknown role and unknown skill group are removed",
+    "fn": "truth.checkPlan",
+    "input": {
+      "plan": {
+        "posting": {
+          "title": "Senior Full-stack Engineer",
+          "company": "Acme",
+          "mustHaves": [
+            "TypeScript",
+            "Rust"
+          ],
+          "niceToHaves": [
+            "GraphQL"
+          ],
+          "keywords": [
+            "React",
+            "Rust",
+            "GraphQL",
+            "Stripe"
+          ]
+        },
+        "summary": {
+          "text": "Full-stack software engineer with 4+ years shipping production web products end to end with React/Next.js and TypeScript on Node.js and Go, Python backed by PostgreSQL, MongoDB and Redis. Designs clean, microservices, idempotent REST APIs, payment and webhook integrations, asynchronous workflow and background job systems, and runs them on AWS with CI/CD and Prometheus/Grafana monitoring. Uses AI coding tools such as Claude Code, Cursor daily to move faster, with tests and code review on every change.",
+          "usedClaimIds": [
+            "years",
+            "frontend"
+          ]
+        },
+        "skills": [
+          {
+            "groupId": "frontend",
+            "items": [
+              "TypeScript",
+              "React",
+              "Next.js"
+            ]
+          },
+          {
+            "groupId": "ghost",
+            "items": [
+              "Go"
+            ]
+          }
+        ],
+        "roles": [
+          {
+            "roleId": "oyapass",
+            "bullets": [
+              {
+                "bulletId": "oyapass-platform",
+                "text": "Build and run OyaPass, an exam-prep platform in Go, PostgreSQL, Next.js (React) and TypeScript, now serving 500+ registered and 300+ active students."
+              },
+              {
+                "bulletId": "oyapass-cbt",
+                "text": "Built a low-bandwidth Next.js CBT app for full 180-question, 2-hour mock exams."
+              },
+              {
+                "bulletId": "oyapass-queue",
+                "text": "Designed the REST API and a durable PostgreSQL job queue for WhatsApp messaging, payments and background tasks."
+              },
+              {
+                "bulletId": "oyapass-payments",
+                "text": "Built idempotent Paystack payments with HMAC-SHA512 webhook verification, transaction locking and reconciliation, processing 378 successful payments to date."
+              },
+              {
+                "bulletId": "oyapass-ai-pipeline",
+                "text": "Built an AI-assisted question pipeline with independent answer verification, verifying 7,400+ questions in week one and growing the bank to 10,000+."
+              },
+              {
+                "bulletId": "oyapass-coach",
+                "text": "Built a rule-based study coach with score prediction, spaced repetition and placement recommendations to guide each student's revision."
+              },
+              {
+                "bulletId": "oyapass-ops",
+                "text": "Ship with Docker and GitHub Actions, monitor with Sentry, Prometheus and Grafana, and keep encrypted backups on Cloudflare R2."
+              },
+              {
+                "bulletId": "oyapass-platform",
+                "text": "Build and run OyaPass, an exam-prep platform in Go, PostgreSQL, Next.js (React) and TypeScript, now serving 500+ registered and 300+ active students."
+              }
+            ]
+          },
+          {
+            "roleId": "ea",
+            "bullets": [
+              {
+                "bulletId": "ea-platform",
+                "text": "Build and scale a multi-tenant event management platform with three other engineers using React/Next.js, Node.js and PostgreSQL, delivering organiser dashboards and real-time booking flows for 20+ events."
+              },
+              {
+                "bulletId": "ea-rearchitect",
+                "text": "Re-architected a React/TypeScript and Node.js (NestJS/Express) app on AWS ECS/EC2, cutting deployment times by 50% and supporting 30x traffic spikes without downtime."
+              },
+              {
+                "bulletId": "ea-data-models",
+                "text": "Designed PostgreSQL and MongoDB data models for multi-tenancy, improving API and UI query times by 30% and supporting 50% more tenants."
+              },
+              {
+                "bulletId": "ea-refunds",
+                "text": "Built an end-to-end refund workflow across React, Node.js, Stripe with self-serve status tracking, cutting manual support tickets by 80%."
+              },
+              {
+                "bulletId": "ea-images-tests",
+                "text": "Optimised image delivery with lazy loading, client compression and S3/CloudFront/WebP, cutting frontend asset load times by 50%; Jest/Supertest suites cut production bug escapes by 89%."
+              }
+            ]
+          },
+          {
+            "roleId": "terrace",
+            "bullets": [
+              {
+                "bulletId": "terrace-features",
+                "text": "Built and shipped end-to-end features across a React/Next.js frontend and Node.js/TypeScript backend, cutting client-side rendering times by 45% for a more responsive product."
+              },
+              {
+                "bulletId": "terrace-microservices",
+                "text": "Designed and maintained REST APIs and asynchronous Node.js/TypeScript microservices that aggregate liquidity data from centralised and decentralised exchanges, improving calculation accuracy by 99.9%."
+              },
+              {
+                "bulletId": "terrace-batch",
+                "text": "Modelled data in PostgreSQL and Redis and ran batch pipelines on AWS S3, processing 500+ data outlets within strict 15-minute windows."
+              },
+              {
+                "bulletId": "terrace-redis",
+                "text": "Used Redis for distributed caching and state management, reducing redundant database queries by 70% and guaranteeing idempotent processing."
+              },
+              {
+                "bulletId": "terrace-elastic",
+                "text": "Integrated Elasticsearch for log aggregation and fast order-book history search, cutting data retrieval times by over 50%."
+              },
+              {
+                "bulletId": "terrace-k8s",
+                "text": "Deployed and scaled services on AWS with Kubernetes keeping them stable during periods of high market volatility."
+              },
+              {
+                "bulletId": "terrace-automation",
+                "text": "Worked with product and operations teams to scope and build internal automation tools, reducing manual workflows by 40%."
+              }
+            ]
+          },
+          {
+            "roleId": "geosetrig",
+            "bullets": [
+              {
+                "bulletId": "geo-ingestion",
+                "text": "Owned critical dataset ingestion and reporting features end-to-end, building scalable Next.js and Node.js APIs alongside React user interfaces that increased user adoption by 35%."
+              },
+              {
+                "bulletId": "geo-ui",
+                "text": "Leveraged shadcn and Tailwind CSS to rapidly prototype and ship accessible, high-performance frontend components, reducing UI development time by 30%."
+              },
+              {
+                "bulletId": "geo-postgres",
+                "text": "Scoped and led the technical implementation of complex relational schemas in PostgreSQL, optimizing queries to reduce latency by up to 40% and improve the core product experience."
+              },
+              {
+                "bulletId": "geo-infra",
+                "text": "Provisioned and managed scalable cloud infrastructure using Kubernetes, Terraform, and Helm charts, increasing event-driven data processing throughput by 50% for multi-gigabyte payloads."
+              },
+              {
+                "bulletId": "geo-search",
+                "text": "Integrated Elasticsearch to power lightning-fast vector and full-text knowledge search features, improving query relevance scores by 25%."
+              },
+              {
+                "bulletId": "geo-cicd",
+                "text": "Engineered robust CI/CD pipelines using GitHub Actions, accelerating deployment frequency by 60% and enabling a rapid \"ship to learn\" product iteration cycle."
+              },
+              {
+                "bulletId": "geo-observability",
+                "text": "Implemented proactive observability using Prometheus, Grafana reducing mean time to resolution (MTTR) for API errors by 30% through automated alerting."
+              }
+            ]
+          },
+          {
+            "roleId": "ghost",
+            "bullets": []
+          }
+        ],
+        "gaps": [
+          {
+            "requirement": "Rust",
+            "note": "Not in profile"
+          }
+        ],
+        "coverNote": {
+          "subject": "Application",
+          "body": "I built idempotent Stripe refunds that cut support tickets by 80%."
+        }
+      }
+    },
+    "expected": {
+      "plan": {
+        "posting": {
+          "title": "Senior Full-stack Engineer",
+          "company": "Acme",
+          "mustHaves": [
+            "TypeScript",
+            "Rust"
+          ],
+          "niceToHaves": [
+            "GraphQL"
+          ],
+          "keywords": [
+            "React",
+            "Rust",
+            "GraphQL",
+            "Stripe"
+          ]
+        },
+        "summary": {
+          "text": "Full-stack software engineer with 4+ years shipping production web products end to end with React/Next.js and TypeScript on Node.js and Go, Python backed by PostgreSQL, MongoDB and Redis. Designs clean, microservices, idempotent REST APIs, payment and webhook integrations, asynchronous workflow and background job systems, and runs them on AWS with CI/CD and Prometheus/Grafana monitoring. Uses AI coding tools such as Claude Code, Cursor daily to move faster, with tests and code review on every change.",
+          "usedClaimIds": [
+            "years",
+            "frontend"
+          ]
+        },
+        "skills": [
+          {
+            "groupId": "frontend",
+            "items": [
+              "TypeScript",
+              "React",
+              "Next.js"
+            ]
+          }
+        ],
+        "roles": [
+          {
+            "roleId": "oyapass",
+            "bullets": [
+              {
+                "bulletId": "oyapass-platform",
+                "text": "Build and run OyaPass, an exam-prep platform in Go, PostgreSQL, Next.js (React) and TypeScript, now serving 500+ registered and 300+ active students."
+              },
+              {
+                "bulletId": "oyapass-cbt",
+                "text": "Built a low-bandwidth Next.js CBT app for full 180-question, 2-hour mock exams."
+              },
+              {
+                "bulletId": "oyapass-queue",
+                "text": "Designed the REST API and a durable PostgreSQL job queue for WhatsApp messaging, payments and background tasks."
+              },
+              {
+                "bulletId": "oyapass-payments",
+                "text": "Built idempotent Paystack payments with HMAC-SHA512 webhook verification, transaction locking and reconciliation, processing 378 successful payments to date."
+              },
+              {
+                "bulletId": "oyapass-ai-pipeline",
+                "text": "Built an AI-assisted question pipeline with independent answer verification, verifying 7,400+ questions in week one and growing the bank to 10,000+."
+              },
+              {
+                "bulletId": "oyapass-coach",
+                "text": "Built a rule-based study coach with score prediction, spaced repetition and placement recommendations to guide each student's revision."
+              },
+              {
+                "bulletId": "oyapass-ops",
+                "text": "Ship with Docker and GitHub Actions, monitor with Sentry, Prometheus and Grafana, and keep encrypted backups on Cloudflare R2."
+              }
+            ]
+          },
+          {
+            "roleId": "ea",
+            "bullets": [
+              {
+                "bulletId": "ea-platform",
+                "text": "Build and scale a multi-tenant event management platform with three other engineers using React/Next.js, Node.js and PostgreSQL, delivering organiser dashboards and real-time booking flows for 20+ events."
+              },
+              {
+                "bulletId": "ea-rearchitect",
+                "text": "Re-architected a React/TypeScript and Node.js (NestJS/Express) app on AWS ECS/EC2, cutting deployment times by 50% and supporting 30x traffic spikes without downtime."
+              },
+              {
+                "bulletId": "ea-data-models",
+                "text": "Designed PostgreSQL and MongoDB data models for multi-tenancy, improving API and UI query times by 30% and supporting 50% more tenants."
+              },
+              {
+                "bulletId": "ea-refunds",
+                "text": "Built an end-to-end refund workflow across React, Node.js, Stripe with self-serve status tracking, cutting manual support tickets by 80%."
+              },
+              {
+                "bulletId": "ea-images-tests",
+                "text": "Optimised image delivery with lazy loading, client compression and S3/CloudFront/WebP, cutting frontend asset load times by 50%; Jest/Supertest suites cut production bug escapes by 89%."
+              }
+            ]
+          },
+          {
+            "roleId": "terrace",
+            "bullets": [
+              {
+                "bulletId": "terrace-features",
+                "text": "Built and shipped end-to-end features across a React/Next.js frontend and Node.js/TypeScript backend, cutting client-side rendering times by 45% for a more responsive product."
+              },
+              {
+                "bulletId": "terrace-microservices",
+                "text": "Designed and maintained REST APIs and asynchronous Node.js/TypeScript microservices that aggregate liquidity data from centralised and decentralised exchanges, improving calculation accuracy by 99.9%."
+              },
+              {
+                "bulletId": "terrace-batch",
+                "text": "Modelled data in PostgreSQL and Redis and ran batch pipelines on AWS S3, processing 500+ data outlets within strict 15-minute windows."
+              },
+              {
+                "bulletId": "terrace-redis",
+                "text": "Used Redis for distributed caching and state management, reducing redundant database queries by 70% and guaranteeing idempotent processing."
+              },
+              {
+                "bulletId": "terrace-elastic",
+                "text": "Integrated Elasticsearch for log aggregation and fast order-book history search, cutting data retrieval times by over 50%."
+              },
+              {
+                "bulletId": "terrace-k8s",
+                "text": "Deployed and scaled services on AWS with Kubernetes keeping them stable during periods of high market volatility."
+              },
+              {
+                "bulletId": "terrace-automation",
+                "text": "Worked with product and operations teams to scope and build internal automation tools, reducing manual workflows by 40%."
+              }
+            ]
+          },
+          {
+            "roleId": "geosetrig",
+            "bullets": [
+              {
+                "bulletId": "geo-ingestion",
+                "text": "Owned critical dataset ingestion and reporting features end-to-end, building scalable Next.js and Node.js APIs alongside React user interfaces that increased user adoption by 35%."
+              },
+              {
+                "bulletId": "geo-ui",
+                "text": "Leveraged shadcn and Tailwind CSS to rapidly prototype and ship accessible, high-performance frontend components, reducing UI development time by 30%."
+              },
+              {
+                "bulletId": "geo-postgres",
+                "text": "Scoped and led the technical implementation of complex relational schemas in PostgreSQL, optimizing queries to reduce latency by up to 40% and improve the core product experience."
+              },
+              {
+                "bulletId": "geo-infra",
+                "text": "Provisioned and managed scalable cloud infrastructure using Kubernetes, Terraform, and Helm charts, increasing event-driven data processing throughput by 50% for multi-gigabyte payloads."
+              },
+              {
+                "bulletId": "geo-search",
+                "text": "Integrated Elasticsearch to power lightning-fast vector and full-text knowledge search features, improving query relevance scores by 25%."
+              },
+              {
+                "bulletId": "geo-cicd",
+                "text": "Engineered robust CI/CD pipelines using GitHub Actions, accelerating deployment frequency by 60% and enabling a rapid \"ship to learn\" product iteration cycle."
+              },
+              {
+                "bulletId": "geo-observability",
+                "text": "Implemented proactive observability using Prometheus, Grafana reducing mean time to resolution (MTTR) for API errors by 30% through automated alerting."
+              }
+            ]
+          }
+        ],
+        "gaps": [
+          {
+            "requirement": "Rust",
+            "note": "Not in profile"
+          }
+        ],
+        "coverNote": {
+          "subject": "Application",
+          "body": "I built idempotent Stripe refunds that cut support tickets by 80%."
+        }
+      },
+      "findings": [
+        {
+          "severity": "violation",
+          "where": "role ghost",
+          "message": "Role is not in the profile; removed."
+        },
+        {
+          "severity": "violation",
+          "where": "bullet oyapass-platform",
+          "message": "Bullet used twice; duplicate removed."
+        },
+        {
+          "severity": "violation",
+          "where": "skills",
+          "message": "Skill group \"ghost\" is not in the profile; removed."
+        }
+      ]
+    }
+  },
+  {
+    "name": "several invented numbers are reported in order, in summary and cover note too",
+    "fn": "truth.checkPlan",
+    "input": {
+      "plan": {
+        "posting": {
+          "title": "Senior Full-stack Engineer",
+          "company": "Acme",
+          "mustHaves": [
+            "TypeScript",
+            "Rust"
+          ],
+          "niceToHaves": [
+            "GraphQL"
+          ],
+          "keywords": [
+            "React",
+            "Rust",
+            "GraphQL",
+            "Stripe"
+          ]
+        },
+        "summary": {
+          "text": "Full-stack software engineer with 4+ years shipping production web products end to end with React/Next.js and TypeScript on Node.js and Go, Python backed by PostgreSQL, MongoDB and Redis. Designs clean, microservices, idempotent REST APIs, payment and webhook integrations, asynchronous workflow and background job systems, and runs them on AWS with CI/CD and Prometheus/Grafana monitoring. Uses AI coding tools such as Claude Code, Cursor daily to move faster, with tests and code review on every change. Led 40 engineers, 12+ services.",
+          "usedClaimIds": [
+            "years",
+            "frontend"
+          ]
+        },
+        "skills": [
+          {
+            "groupId": "frontend",
+            "items": [
+              "TypeScript",
+              "React",
+              "Next.js"
+            ]
+          }
+        ],
+        "roles": [
+          {
+            "roleId": "oyapass",
+            "bullets": [
+              {
+                "bulletId": "oyapass-platform",
+                "text": "Build and run OyaPass, an exam-prep platform in Go, PostgreSQL, Next.js (React) and TypeScript, now serving 500+ registered and 300+ active students."
+              },
+              {
+                "bulletId": "oyapass-cbt",
+                "text": "Built a low-bandwidth Next.js CBT app for full 180-question, 2-hour mock exams."
+              },
+              {
+                "bulletId": "oyapass-queue",
+                "text": "Designed the REST API and a durable PostgreSQL job queue for WhatsApp messaging, payments and background tasks."
+              },
+              {
+                "bulletId": "oyapass-payments",
+                "text": "Built idempotent Paystack payments with HMAC-SHA512 webhook verification, transaction locking and reconciliation, processing 378 successful payments to date."
+              },
+              {
+                "bulletId": "oyapass-ai-pipeline",
+                "text": "Built an AI-assisted question pipeline with independent answer verification, verifying 7,400+ questions in week one and growing the bank to 10,000+."
+              },
+              {
+                "bulletId": "oyapass-coach",
+                "text": "Built a rule-based study coach with score prediction, spaced repetition and placement recommendations to guide each student's revision."
+              },
+              {
+                "bulletId": "oyapass-ops",
+                "text": "Ship with Docker and GitHub Actions, monitor with Sentry, Prometheus and Grafana, and keep encrypted backups on Cloudflare R2."
+              }
+            ]
+          },
+          {
+            "roleId": "ea",
+            "bullets": [
+              {
+                "bulletId": "ea-platform",
+                "text": "Build and scale a multi-tenant event management platform with three other engineers using React/Next.js, Node.js and PostgreSQL, delivering organiser dashboards and real-time booking flows for 20+ events."
+              },
+              {
+                "bulletId": "ea-rearchitect",
+                "text": "Re-architected a React/TypeScript and Node.js (NestJS/Express) app on AWS ECS/EC2, cutting deployment times by 50% and supporting 30x traffic spikes without downtime."
+              },
+              {
+                "bulletId": "ea-data-models",
+                "text": "Designed PostgreSQL and MongoDB data models for multi-tenancy, improving API and UI query times by 30% and supporting 50% more tenants."
+              },
+              {
+                "bulletId": "ea-refunds",
+                "text": "Built an end-to-end refund workflow across React, Node.js, Stripe with self-serve status tracking, cutting manual support tickets by 80%. Saved 1,000 hours, 3x faster, 95 % uptime, 3x."
+              },
+              {
+                "bulletId": "ea-images-tests",
+                "text": "Optimised image delivery with lazy loading, client compression and S3/CloudFront/WebP, cutting frontend asset load times by 50%; Jest/Supertest suites cut production bug escapes by 89%."
+              }
+            ]
+          },
+          {
+            "roleId": "terrace",
+            "bullets": [
+              {
+                "bulletId": "terrace-features",
+                "text": "Built and shipped end-to-end features across a React/Next.js frontend and Node.js/TypeScript backend, cutting client-side rendering times by 45% for a more responsive product."
+              },
+              {
+                "bulletId": "terrace-microservices",
+                "text": "Designed and maintained REST APIs and asynchronous Node.js/TypeScript microservices that aggregate liquidity data from centralised and decentralised exchanges, improving calculation accuracy by 99.9%."
+              },
+              {
+                "bulletId": "terrace-batch",
+                "text": "Modelled data in PostgreSQL and Redis and ran batch pipelines on AWS S3, processing 500+ data outlets within strict 15-minute windows."
+              },
+              {
+                "bulletId": "terrace-redis",
+                "text": "Used Redis for distributed caching and state management, reducing redundant database queries by 70% and guaranteeing idempotent processing."
+              },
+              {
+                "bulletId": "terrace-elastic",
+                "text": "Integrated Elasticsearch for log aggregation and fast order-book history search, cutting data retrieval times by over 50%."
+              },
+              {
+                "bulletId": "terrace-k8s",
+                "text": "Deployed and scaled services on AWS with Kubernetes keeping them stable during periods of high market volatility."
+              },
+              {
+                "bulletId": "terrace-automation",
+                "text": "Worked with product and operations teams to scope and build internal automation tools, reducing manual workflows by 40%."
+              }
+            ]
+          },
+          {
+            "roleId": "geosetrig",
+            "bullets": [
+              {
+                "bulletId": "geo-ingestion",
+                "text": "Owned critical dataset ingestion and reporting features end-to-end, building scalable Next.js and Node.js APIs alongside React user interfaces that increased user adoption by 35%."
+              },
+              {
+                "bulletId": "geo-ui",
+                "text": "Leveraged shadcn and Tailwind CSS to rapidly prototype and ship accessible, high-performance frontend components, reducing UI development time by 30%."
+              },
+              {
+                "bulletId": "geo-postgres",
+                "text": "Scoped and led the technical implementation of complex relational schemas in PostgreSQL, optimizing queries to reduce latency by up to 40% and improve the core product experience."
+              },
+              {
+                "bulletId": "geo-infra",
+                "text": "Provisioned and managed scalable cloud infrastructure using Kubernetes, Terraform, and Helm charts, increasing event-driven data processing throughput by 50% for multi-gigabyte payloads."
+              },
+              {
+                "bulletId": "geo-search",
+                "text": "Integrated Elasticsearch to power lightning-fast vector and full-text knowledge search features, improving query relevance scores by 25%."
+              },
+              {
+                "bulletId": "geo-cicd",
+                "text": "Engineered robust CI/CD pipelines using GitHub Actions, accelerating deployment frequency by 60% and enabling a rapid \"ship to learn\" product iteration cycle."
+              },
+              {
+                "bulletId": "geo-observability",
+                "text": "Implemented proactive observability using Prometheus, Grafana reducing mean time to resolution (MTTR) for API errors by 30% through automated alerting."
+              }
+            ]
+          }
+        ],
+        "gaps": [
+          {
+            "requirement": "Rust",
+            "note": "Not in profile"
+          }
+        ],
+        "coverNote": {
+          "subject": "Application",
+          "body": "I cut costs by 70% and led 9 people."
+        }
+      }
+    },
+    "expected": {
+      "plan": {
+        "posting": {
+          "title": "Senior Full-stack Engineer",
+          "company": "Acme",
+          "mustHaves": [
+            "TypeScript",
+            "Rust"
+          ],
+          "niceToHaves": [
+            "GraphQL"
+          ],
+          "keywords": [
+            "React",
+            "Rust",
+            "GraphQL",
+            "Stripe"
+          ]
+        },
+        "summary": {
+          "text": "Full-stack software engineer with 4+ years shipping production web products end to end with React/Next.js and TypeScript on Node.js and Go, Python backed by PostgreSQL, MongoDB and Redis. Designs clean, microservices, idempotent REST APIs, payment and webhook integrations, asynchronous workflow and background job systems, and runs them on AWS with CI/CD and Prometheus/Grafana monitoring. Uses AI coding tools such as Claude Code, Cursor daily to move faster, with tests and code review on every change.",
+          "usedClaimIds": [
+            "years",
+            "frontend",
+            "backend",
+            "python",
+            "data",
+            "apis",
+            "payments",
+            "async",
+            "ops",
+            "ai-tools",
+            "quality"
+          ]
+        },
+        "skills": [
+          {
+            "groupId": "frontend",
+            "items": [
+              "TypeScript",
+              "React",
+              "Next.js"
+            ]
+          }
+        ],
+        "roles": [
+          {
+            "roleId": "oyapass",
+            "bullets": [
+              {
+                "bulletId": "oyapass-platform",
+                "text": "Build and run OyaPass, an exam-prep platform in Go, PostgreSQL, Next.js (React) and TypeScript, now serving 500+ registered and 300+ active students."
+              },
+              {
+                "bulletId": "oyapass-cbt",
+                "text": "Built a low-bandwidth Next.js CBT app for full 180-question, 2-hour mock exams."
+              },
+              {
+                "bulletId": "oyapass-queue",
+                "text": "Designed the REST API and a durable PostgreSQL job queue for WhatsApp messaging, payments and background tasks."
+              },
+              {
+                "bulletId": "oyapass-payments",
+                "text": "Built idempotent Paystack payments with HMAC-SHA512 webhook verification, transaction locking and reconciliation, processing 378 successful payments to date."
+              },
+              {
+                "bulletId": "oyapass-ai-pipeline",
+                "text": "Built an AI-assisted question pipeline with independent answer verification, verifying 7,400+ questions in week one and growing the bank to 10,000+."
+              },
+              {
+                "bulletId": "oyapass-coach",
+                "text": "Built a rule-based study coach with score prediction, spaced repetition and placement recommendations to guide each student's revision."
+              },
+              {
+                "bulletId": "oyapass-ops",
+                "text": "Ship with Docker and GitHub Actions, monitor with Sentry, Prometheus and Grafana, and keep encrypted backups on Cloudflare R2."
+              }
+            ]
+          },
+          {
+            "roleId": "ea",
+            "bullets": [
+              {
+                "bulletId": "ea-platform",
+                "text": "Build and scale a multi-tenant event management platform with three other engineers using React/Next.js, Node.js and PostgreSQL, delivering organiser dashboards and real-time booking flows for 20+ events."
+              },
+              {
+                "bulletId": "ea-rearchitect",
+                "text": "Re-architected a React/TypeScript and Node.js (NestJS/Express) app on AWS ECS/EC2, cutting deployment times by 50% and supporting 30x traffic spikes without downtime."
+              },
+              {
+                "bulletId": "ea-data-models",
+                "text": "Designed PostgreSQL and MongoDB data models for multi-tenancy, improving API and UI query times by 30% and supporting 50% more tenants."
+              },
+              {
+                "bulletId": "ea-refunds",
+                "text": "Built an end-to-end refund workflow across React, Node.js, Stripe with self-serve status tracking, cutting manual support tickets by 80%."
+              },
+              {
+                "bulletId": "ea-images-tests",
+                "text": "Optimised image delivery with lazy loading, client compression and S3/CloudFront/WebP, cutting frontend asset load times by 50%; Jest/Supertest suites cut production bug escapes by 89%."
+              }
+            ]
+          },
+          {
+            "roleId": "terrace",
+            "bullets": [
+              {
+                "bulletId": "terrace-features",
+                "text": "Built and shipped end-to-end features across a React/Next.js frontend and Node.js/TypeScript backend, cutting client-side rendering times by 45% for a more responsive product."
+              },
+              {
+                "bulletId": "terrace-microservices",
+                "text": "Designed and maintained REST APIs and asynchronous Node.js/TypeScript microservices that aggregate liquidity data from centralised and decentralised exchanges, improving calculation accuracy by 99.9%."
+              },
+              {
+                "bulletId": "terrace-batch",
+                "text": "Modelled data in PostgreSQL and Redis and ran batch pipelines on AWS S3, processing 500+ data outlets within strict 15-minute windows."
+              },
+              {
+                "bulletId": "terrace-redis",
+                "text": "Used Redis for distributed caching and state management, reducing redundant database queries by 70% and guaranteeing idempotent processing."
+              },
+              {
+                "bulletId": "terrace-elastic",
+                "text": "Integrated Elasticsearch for log aggregation and fast order-book history search, cutting data retrieval times by over 50%."
+              },
+              {
+                "bulletId": "terrace-k8s",
+                "text": "Deployed and scaled services on AWS with Kubernetes keeping them stable during periods of high market volatility."
+              },
+              {
+                "bulletId": "terrace-automation",
+                "text": "Worked with product and operations teams to scope and build internal automation tools, reducing manual workflows by 40%."
+              }
+            ]
+          },
+          {
+            "roleId": "geosetrig",
+            "bullets": [
+              {
+                "bulletId": "geo-ingestion",
+                "text": "Owned critical dataset ingestion and reporting features end-to-end, building scalable Next.js and Node.js APIs alongside React user interfaces that increased user adoption by 35%."
+              },
+              {
+                "bulletId": "geo-ui",
+                "text": "Leveraged shadcn and Tailwind CSS to rapidly prototype and ship accessible, high-performance frontend components, reducing UI development time by 30%."
+              },
+              {
+                "bulletId": "geo-postgres",
+                "text": "Scoped and led the technical implementation of complex relational schemas in PostgreSQL, optimizing queries to reduce latency by up to 40% and improve the core product experience."
+              },
+              {
+                "bulletId": "geo-infra",
+                "text": "Provisioned and managed scalable cloud infrastructure using Kubernetes, Terraform, and Helm charts, increasing event-driven data processing throughput by 50% for multi-gigabyte payloads."
+              },
+              {
+                "bulletId": "geo-search",
+                "text": "Integrated Elasticsearch to power lightning-fast vector and full-text knowledge search features, improving query relevance scores by 25%."
+              },
+              {
+                "bulletId": "geo-cicd",
+                "text": "Engineered robust CI/CD pipelines using GitHub Actions, accelerating deployment frequency by 60% and enabling a rapid \"ship to learn\" product iteration cycle."
+              },
+              {
+                "bulletId": "geo-observability",
+                "text": "Implemented proactive observability using Prometheus, Grafana reducing mean time to resolution (MTTR) for API errors by 30% through automated alerting."
+              }
+            ]
+          }
+        ],
+        "gaps": [
+          {
+            "requirement": "Rust",
+            "note": "Not in profile"
+          }
+        ],
+        "coverNote": {
+          "subject": "Application",
+          "body": "I cut costs by 70% and led 9 people."
+        }
+      },
+      "findings": [
+        {
+          "severity": "violation",
+          "where": "bullet ea-refunds",
+          "message": "Rewrite adds the number \"1,000\"; adds the number \"3x\"; adds the number \"95%\". Kept the original wording."
+        },
+        {
+          "severity": "violation",
+          "where": "summary",
+          "message": "Rewrite adds the number \"40\"; adds the number \"12+\". Kept the original summary."
+        },
+        {
+          "severity": "warning",
+          "where": "summary",
+          "message": "Relies on \"Python\", not yet confirmed by JP."
+        },
+        {
+          "severity": "warning",
+          "where": "summary",
+          "message": "Relies on \"uses AI coding tools such as Claude Code and Cursor daily\", not yet confirmed by JP."
+        },
+        {
+          "severity": "violation",
+          "where": "cover note",
+          "message": "Mentions the number \"9\", not backed by the profile. Edit these out before sending."
+        }
+      ]
+    }
+  },
+  {
+    "name": "posting terms with symbols, and the company name in a cover note",
+    "fn": "truth.checkPlan",
+    "input": {
+      "plan": {
+        "posting": {
+          "title": "C++ Engineer",
+          "company": "Kafka Inc",
+          "mustHaves": [
+            "C++",
+            "C#"
+          ],
+          "niceToHaves": [
+            ".NET"
+          ],
+          "keywords": [
+            "Kafka",
+            " Rust ",
+            "x"
+          ]
+        },
+        "summary": {
+          "text": "Full-stack software engineer with 4+ years shipping production web products end to end with React/Next.js and TypeScript on Node.js and Go, Python backed by PostgreSQL, MongoDB and Redis. Designs clean, microservices, idempotent REST APIs, payment and webhook integrations, asynchronous workflow and background job systems, and runs them on AWS with CI/CD and Prometheus/Grafana monitoring. Uses AI coding tools such as Claude Code, Cursor daily to move faster, with tests and code review on every change. Writes C++ and .NET.",
+          "usedClaimIds": [
+            "years",
+            "frontend"
+          ]
+        },
+        "skills": [
+          {
+            "groupId": "frontend",
+            "items": [
+              "TypeScript",
+              "React",
+              "Next.js"
+            ]
+          }
+        ],
+        "roles": [
+          {
+            "roleId": "oyapass",
+            "bullets": [
+              {
+                "bulletId": "oyapass-platform",
+                "text": "Build and run OyaPass, an exam-prep platform in Go, PostgreSQL, Next.js (React) and TypeScript, now serving 500+ registered and 300+ active students."
+              },
+              {
+                "bulletId": "oyapass-cbt",
+                "text": "Built a low-bandwidth Next.js CBT app for full 180-question, 2-hour mock exams."
+              },
+              {
+                "bulletId": "oyapass-queue",
+                "text": "Designed the REST API and a durable PostgreSQL job queue for WhatsApp messaging, payments and background tasks."
+              },
+              {
+                "bulletId": "oyapass-payments",
+                "text": "Built idempotent Paystack payments with HMAC-SHA512 webhook verification, transaction locking and reconciliation, processing 378 successful payments to date."
+              },
+              {
+                "bulletId": "oyapass-ai-pipeline",
+                "text": "Built an AI-assisted question pipeline with independent answer verification, verifying 7,400+ questions in week one and growing the bank to 10,000+."
+              },
+              {
+                "bulletId": "oyapass-coach",
+                "text": "Built a rule-based study coach with score prediction, spaced repetition and placement recommendations to guide each student's revision."
+              },
+              {
+                "bulletId": "oyapass-ops",
+                "text": "Ship with Docker and GitHub Actions, monitor with Sentry, Prometheus and Grafana, and keep encrypted backups on Cloudflare R2."
+              }
+            ]
+          },
+          {
+            "roleId": "ea",
+            "bullets": [
+              {
+                "bulletId": "ea-platform",
+                "text": "Build and scale a multi-tenant event management platform with three other engineers using React/Next.js, Node.js and PostgreSQL, delivering organiser dashboards and real-time booking flows for 20+ events."
+              },
+              {
+                "bulletId": "ea-rearchitect",
+                "text": "Re-architected a React/TypeScript and Node.js (NestJS/Express) app on AWS ECS/EC2, cutting deployment times by 50% and supporting 30x traffic spikes without downtime."
+              },
+              {
+                "bulletId": "ea-data-models",
+                "text": "Designed PostgreSQL and MongoDB data models for multi-tenancy, improving API and UI query times by 30% and supporting 50% more tenants."
+              },
+              {
+                "bulletId": "ea-refunds",
+                "text": "Built an end-to-end refund workflow across React, Node.js, Stripe with self-serve status tracking, cutting manual support tickets by 80%."
+              },
+              {
+                "bulletId": "ea-images-tests",
+                "text": "Optimised image delivery with lazy loading, client compression and S3/CloudFront/WebP, cutting frontend asset load times by 50%; Jest/Supertest suites cut production bug escapes by 89%."
+              }
+            ]
+          },
+          {
+            "roleId": "terrace",
+            "bullets": [
+              {
+                "bulletId": "terrace-features",
+                "text": "Built and shipped end-to-end features across a React/Next.js frontend and Node.js/TypeScript backend, cutting client-side rendering times by 45% for a more responsive product."
+              },
+              {
+                "bulletId": "terrace-microservices",
+                "text": "Designed and maintained REST APIs and asynchronous Node.js/TypeScript microservices that aggregate liquidity data from centralised and decentralised exchanges, improving calculation accuracy by 99.9%."
+              },
+              {
+                "bulletId": "terrace-batch",
+                "text": "Modelled data in PostgreSQL and Redis and ran batch pipelines on AWS S3, processing 500+ data outlets within strict 15-minute windows."
+              },
+              {
+                "bulletId": "terrace-redis",
+                "text": "Used Redis for distributed caching and state management, reducing redundant database queries by 70% and guaranteeing idempotent processing."
+              },
+              {
+                "bulletId": "terrace-elastic",
+                "text": "Integrated Elasticsearch for log aggregation and fast order-book history search, cutting data retrieval times by over 50%."
+              },
+              {
+                "bulletId": "terrace-k8s",
+                "text": "Deployed and scaled services on AWS with Kubernetes keeping them stable during periods of high market volatility."
+              },
+              {
+                "bulletId": "terrace-automation",
+                "text": "Worked with product and operations teams to scope and build internal automation tools, reducing manual workflows by 40%."
+              }
+            ]
+          },
+          {
+            "roleId": "geosetrig",
+            "bullets": [
+              {
+                "bulletId": "geo-ingestion",
+                "text": "Owned critical dataset ingestion and reporting features end-to-end, building scalable Next.js and Node.js APIs alongside React user interfaces that increased user adoption by 35%."
+              },
+              {
+                "bulletId": "geo-ui",
+                "text": "Leveraged shadcn and Tailwind CSS to rapidly prototype and ship accessible, high-performance frontend components, reducing UI development time by 30%."
+              },
+              {
+                "bulletId": "geo-postgres",
+                "text": "Scoped and led the technical implementation of complex relational schemas in PostgreSQL, optimizing queries to reduce latency by up to 40% and improve the core product experience."
+              },
+              {
+                "bulletId": "geo-infra",
+                "text": "Provisioned and managed scalable cloud infrastructure using Kubernetes, Terraform, and Helm charts, increasing event-driven data processing throughput by 50% for multi-gigabyte payloads."
+              },
+              {
+                "bulletId": "geo-search",
+                "text": "Integrated Elasticsearch to power lightning-fast vector and full-text knowledge search features, improving query relevance scores by 25%."
+              },
+              {
+                "bulletId": "geo-cicd",
+                "text": "Engineered robust CI/CD pipelines using GitHub Actions, accelerating deployment frequency by 60% and enabling a rapid \"ship to learn\" product iteration cycle."
+              },
+              {
+                "bulletId": "geo-observability",
+                "text": "Implemented proactive observability using Prometheus, Grafana reducing mean time to resolution (MTTR) for API errors by 30% through automated alerting."
+              }
+            ]
+          }
+        ],
+        "gaps": [
+          {
+            "requirement": "Rust",
+            "note": "Not in profile"
+          }
+        ],
+        "coverNote": {
+          "subject": "Application",
+          "body": "Dear Kafka team, I know C#."
+        }
+      }
+    },
+    "expected": {
+      "plan": {
+        "posting": {
+          "title": "C++ Engineer",
+          "company": "Kafka Inc",
+          "mustHaves": [
+            "C++",
+            "C#"
+          ],
+          "niceToHaves": [
+            ".NET"
+          ],
+          "keywords": [
+            "Kafka",
+            " Rust ",
+            "x"
+          ]
+        },
+        "summary": {
+          "text": "Full-stack software engineer with 4+ years shipping production web products end to end with React/Next.js and TypeScript on Node.js and Go, Python backed by PostgreSQL, MongoDB and Redis. Designs clean, microservices, idempotent REST APIs, payment and webhook integrations, asynchronous workflow and background job systems, and runs them on AWS with CI/CD and Prometheus/Grafana monitoring. Uses AI coding tools such as Claude Code, Cursor daily to move faster, with tests and code review on every change.",
+          "usedClaimIds": [
+            "years",
+            "frontend",
+            "backend",
+            "python",
+            "data",
+            "apis",
+            "payments",
+            "async",
+            "ops",
+            "ai-tools",
+            "quality"
+          ]
+        },
+        "skills": [
+          {
+            "groupId": "frontend",
+            "items": [
+              "TypeScript",
+              "React",
+              "Next.js"
+            ]
+          }
+        ],
+        "roles": [
+          {
+            "roleId": "oyapass",
+            "bullets": [
+              {
+                "bulletId": "oyapass-platform",
+                "text": "Build and run OyaPass, an exam-prep platform in Go, PostgreSQL, Next.js (React) and TypeScript, now serving 500+ registered and 300+ active students."
+              },
+              {
+                "bulletId": "oyapass-cbt",
+                "text": "Built a low-bandwidth Next.js CBT app for full 180-question, 2-hour mock exams."
+              },
+              {
+                "bulletId": "oyapass-queue",
+                "text": "Designed the REST API and a durable PostgreSQL job queue for WhatsApp messaging, payments and background tasks."
+              },
+              {
+                "bulletId": "oyapass-payments",
+                "text": "Built idempotent Paystack payments with HMAC-SHA512 webhook verification, transaction locking and reconciliation, processing 378 successful payments to date."
+              },
+              {
+                "bulletId": "oyapass-ai-pipeline",
+                "text": "Built an AI-assisted question pipeline with independent answer verification, verifying 7,400+ questions in week one and growing the bank to 10,000+."
+              },
+              {
+                "bulletId": "oyapass-coach",
+                "text": "Built a rule-based study coach with score prediction, spaced repetition and placement recommendations to guide each student's revision."
+              },
+              {
+                "bulletId": "oyapass-ops",
+                "text": "Ship with Docker and GitHub Actions, monitor with Sentry, Prometheus and Grafana, and keep encrypted backups on Cloudflare R2."
+              }
+            ]
+          },
+          {
+            "roleId": "ea",
+            "bullets": [
+              {
+                "bulletId": "ea-platform",
+                "text": "Build and scale a multi-tenant event management platform with three other engineers using React/Next.js, Node.js and PostgreSQL, delivering organiser dashboards and real-time booking flows for 20+ events."
+              },
+              {
+                "bulletId": "ea-rearchitect",
+                "text": "Re-architected a React/TypeScript and Node.js (NestJS/Express) app on AWS ECS/EC2, cutting deployment times by 50% and supporting 30x traffic spikes without downtime."
+              },
+              {
+                "bulletId": "ea-data-models",
+                "text": "Designed PostgreSQL and MongoDB data models for multi-tenancy, improving API and UI query times by 30% and supporting 50% more tenants."
+              },
+              {
+                "bulletId": "ea-refunds",
+                "text": "Built an end-to-end refund workflow across React, Node.js, Stripe with self-serve status tracking, cutting manual support tickets by 80%."
+              },
+              {
+                "bulletId": "ea-images-tests",
+                "text": "Optimised image delivery with lazy loading, client compression and S3/CloudFront/WebP, cutting frontend asset load times by 50%; Jest/Supertest suites cut production bug escapes by 89%."
+              }
+            ]
+          },
+          {
+            "roleId": "terrace",
+            "bullets": [
+              {
+                "bulletId": "terrace-features",
+                "text": "Built and shipped end-to-end features across a React/Next.js frontend and Node.js/TypeScript backend, cutting client-side rendering times by 45% for a more responsive product."
+              },
+              {
+                "bulletId": "terrace-microservices",
+                "text": "Designed and maintained REST APIs and asynchronous Node.js/TypeScript microservices that aggregate liquidity data from centralised and decentralised exchanges, improving calculation accuracy by 99.9%."
+              },
+              {
+                "bulletId": "terrace-batch",
+                "text": "Modelled data in PostgreSQL and Redis and ran batch pipelines on AWS S3, processing 500+ data outlets within strict 15-minute windows."
+              },
+              {
+                "bulletId": "terrace-redis",
+                "text": "Used Redis for distributed caching and state management, reducing redundant database queries by 70% and guaranteeing idempotent processing."
+              },
+              {
+                "bulletId": "terrace-elastic",
+                "text": "Integrated Elasticsearch for log aggregation and fast order-book history search, cutting data retrieval times by over 50%."
+              },
+              {
+                "bulletId": "terrace-k8s",
+                "text": "Deployed and scaled services on AWS with Kubernetes keeping them stable during periods of high market volatility."
+              },
+              {
+                "bulletId": "terrace-automation",
+                "text": "Worked with product and operations teams to scope and build internal automation tools, reducing manual workflows by 40%."
+              }
+            ]
+          },
+          {
+            "roleId": "geosetrig",
+            "bullets": [
+              {
+                "bulletId": "geo-ingestion",
+                "text": "Owned critical dataset ingestion and reporting features end-to-end, building scalable Next.js and Node.js APIs alongside React user interfaces that increased user adoption by 35%."
+              },
+              {
+                "bulletId": "geo-ui",
+                "text": "Leveraged shadcn and Tailwind CSS to rapidly prototype and ship accessible, high-performance frontend components, reducing UI development time by 30%."
+              },
+              {
+                "bulletId": "geo-postgres",
+                "text": "Scoped and led the technical implementation of complex relational schemas in PostgreSQL, optimizing queries to reduce latency by up to 40% and improve the core product experience."
+              },
+              {
+                "bulletId": "geo-infra",
+                "text": "Provisioned and managed scalable cloud infrastructure using Kubernetes, Terraform, and Helm charts, increasing event-driven data processing throughput by 50% for multi-gigabyte payloads."
+              },
+              {
+                "bulletId": "geo-search",
+                "text": "Integrated Elasticsearch to power lightning-fast vector and full-text knowledge search features, improving query relevance scores by 25%."
+              },
+              {
+                "bulletId": "geo-cicd",
+                "text": "Engineered robust CI/CD pipelines using GitHub Actions, accelerating deployment frequency by 60% and enabling a rapid \"ship to learn\" product iteration cycle."
+              },
+              {
+                "bulletId": "geo-observability",
+                "text": "Implemented proactive observability using Prometheus, Grafana reducing mean time to resolution (MTTR) for API errors by 30% through automated alerting."
+              }
+            ]
+          }
+        ],
+        "gaps": [
+          {
+            "requirement": "Rust",
+            "note": "Not in profile"
+          }
+        ],
+        "coverNote": {
+          "subject": "Application",
+          "body": "Dear Kafka team, I know C#."
+        }
+      },
+      "findings": [
+        {
+          "severity": "violation",
+          "where": "summary",
+          "message": "Rewrite claims \"C++\", which the profile does not show; claims \".NET\", which the profile does not show. Kept the original summary."
+        },
+        {
+          "severity": "warning",
+          "where": "summary",
+          "message": "Relies on \"Python\", not yet confirmed by JP."
+        },
+        {
+          "severity": "warning",
+          "where": "summary",
+          "message": "Relies on \"uses AI coding tools such as Claude Code and Cursor daily\", not yet confirmed by JP."
+        },
+        {
+          "severity": "violation",
+          "where": "cover note",
+          "message": "Mentions \"C#\", not backed by the profile. Edit these out before sending."
+        }
+      ]
+    }
+  },
+  {
     "name": "mentions a whole word",
     "fn": "truth.mentions",
     "input": {
