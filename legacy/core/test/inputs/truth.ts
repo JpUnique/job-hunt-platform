@@ -39,6 +39,21 @@ export const truthCases: Case[] = [
   check("cover note claiming a missing skill is flagged", (p) => {
     p.coverNote.body = "I have shipped Rust services for years.";
   }),
+  check("duplicate bullet, unknown role and unknown skill group are removed", (p) => {
+    p.roles[0]!.bullets.push({ ...p.roles[0]!.bullets[0]! });
+    p.roles.push({ roleId: "ghost", bullets: [] });
+    p.skills.push({ groupId: "ghost", items: ["Go"] });
+  }),
+  check("several invented numbers are reported in order, in summary and cover note too", (p) => {
+    p.roles[1]!.bullets[3]!.text += " Saved 1,000 hours, 3x faster, 95 % uptime, 3x.";
+    p.summary.text += " Led 40 engineers, 12+ services.";
+    p.coverNote.body = "I cut costs by 70% and led 9 people.";
+  }),
+  check("posting terms with symbols, and the company name in a cover note", (p) => {
+    p.posting = { title: "C++ Engineer", company: "Kafka Inc", mustHaves: ["C++", "C#"], niceToHaves: [".NET"], keywords: ["Kafka", " Rust ", "x"] };
+    p.summary.text += " Writes C++ and .NET.";
+    p.coverNote.body = "Dear Kafka team, I know C#.";
+  }),
   { name: "mentions a whole word", fn: "truth.mentions", input: { text: "Built with Go and React", term: "Go" } },
   { name: "ignores a partial word", fn: "truth.mentions", input: { text: "Built a Google login", term: "Go" } },
   { name: "diff lists order, reword and skills", fn: "tailor.diffPlan", input: { plan: reordered() } },
