@@ -17,7 +17,7 @@ export async function POST(req: Request) {
   } catch (e) {
     const msg = (e as Error).message;
     const friendly = /authentication|api key|apiKey/i.test(msg)
-      ? "No Claude API key found. Put ANTHROPIC_API_KEY in apps/web/.env.local (or run `ant auth login`) and restart."
+      ? "No Claude API key found. Put ANTHROPIC_API_KEY in frontend/.env.local (or run `ant auth login`) and restart."
       : msg;
     return NextResponse.json({ error: friendly }, { status: 500 });
   }
