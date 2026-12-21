@@ -3,38 +3,61 @@ export const dynamic = "force-dynamic";
 
 export const metadata = { title: "Johnpaul Nwaekwu, full-stack engineer" };
 
+const host = (u: string) => u.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+
 /** Public portfolio, generated from the same profile as the CV so the two never disagree. */
 export default function Portfolio() {
   const p = loadProfile();
   return (
-    <>
-      <h1>{p.name}</h1>
-      <p>{p.summary.text}</p>
-      <p className="quiet">{p.location} · <a href={`mailto:${p.email}`}>{p.email}</a> · {p.links.map((l, i) => <span key={l.url}>{i > 0 && " · "}<a href={l.url}>{l.label.replace(/^https?:\/\/(www\.)?/, "")}</a></span>)}</p>
-
-      <h2>Projects</h2>
-      {p.projects.map((x) => (
-        <section key={x.id} className="card">
-          <h3 style={{ margin: "0 0 4px" }}>{x.name}</h3>
-          <p className="quiet" style={{ marginTop: 0 }}>{x.tagline}</p>
-          {x.media.map((m) => m.kind === "image"
-            ? <img key={m.src} src={m.src} alt={m.alt} style={{ maxWidth: "100%", borderRadius: 8, border: "1px solid var(--line)" }} />
-            : <video key={m.src} src={m.src} controls style={{ maxWidth: "100%", borderRadius: 8 }} />)}
-          {x.problem && <p>{x.problem}</p>}
-          {x.built.length > 0 && <><b>What I built</b><ul>{x.built.map((b) => <li key={b}>{b}</li>)}</ul></>}
-          {x.outcomes.length > 0 && <><b>Results</b><ul>{x.outcomes.map((o) => <li key={o}>{o}</li>)}</ul></>}
-          <div>{x.stack.map((s) => <span key={s} className="pill">{s}</span>)}</div>
-          {x.links.length > 0 && <p>{x.links.map((l) => <a key={l.url} href={l.url} style={{ marginRight: 12 }}>{l.label}</a>)}</p>}
-        </section>
-      ))}
-
-      <h2>Experience</h2>
-      {p.roles.map((r) => (
-        <div key={r.id} className="card">
-          <div className="row" style={{ justifyContent: "space-between" }}><b>{r.title}, {r.company}</b><span className="quiet">{r.start} to {r.end}</span></div>
-          <ul>{r.bullets.slice(0, 3).map((b) => <li key={b.id}>{b.text}</li>)}</ul>
+    <div className="pf">
+      <header className="pf-hero">
+        <div className="pf-wrap">
+          <h1 className="pf-name">{p.name}</h1>
+          <p className="pf-lead">{p.summary.text}</p>
+          <div className="pf-links">
+            <a className="btn" href={`mailto:${p.email}`}>Email me</a>
+            {p.links.map((l) => <a key={l.url} className="btn ghost" href={l.url} target="_blank" rel="noreferrer">{host(l.label)}</a>)}
+          </div>
+          <p className="quiet small" style={{ marginTop: 16 }}>{p.location} · open to remote roles</p>
         </div>
-      ))}
-    </>
+      </header>
+
+      <main className="pf-wrap">
+        {p.projects.length > 0 && (
+          <section className="pf-section">
+            <h2>Selected work</h2>
+            {p.projects.map((x) => (
+              <article key={x.id} className="pf-project">
+                <h3>{x.name}</h3>
+                <p className="quiet">{x.tagline}</p>
+                {x.media.map((m) => m.kind === "image"
+                  ? <img key={m.src} src={m.src} alt={m.alt} />
+                  : <video key={m.src} src={m.src} controls />)}
+                {x.problem && <p style={{ marginTop: 12 }}>{x.problem}</p>}
+                {x.built.length > 0 && <><b>What I built</b><ul>{x.built.map((b) => <li key={b}>{b}</li>)}</ul></>}
+                {x.outcomes.length > 0 && <div className="mt"><b>Results</b><ul>{x.outcomes.map((o) => <li key={o}>{o}</li>)}</ul></div>}
+                <div className="mt">{x.stack.map((s) => <span key={s} className="chip">{s}</span>)}</div>
+                {x.links.length > 0 && <div className="row mt">{x.links.map((l) => <a key={l.url} className="btn ghost sm" href={l.url}>{l.label}</a>)}</div>}
+              </article>
+            ))}
+          </section>
+        )}
+
+        <section className="pf-section">
+          <h2>Experience</h2>
+          {p.roles.map((r) => (
+            <div key={r.id} className="pf-role">
+              <div className="quiet small">{r.start} to {r.end}</div>
+              <div>
+                <h3>{r.title}, {r.company}</h3>
+                <ul>{r.bullets.slice(0, 3).map((b) => <li key={b.id}>{b.text}</li>)}</ul>
+              </div>
+            </div>
+          ))}
+        </section>
+
+        <footer className="pf-foot">Built from the same profile as my CV, so the two always match.</footer>
+      </main>
+    </div>
   );
 }
